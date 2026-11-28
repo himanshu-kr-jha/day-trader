@@ -345,12 +345,12 @@ class EquityList(unittest.TestCase):
             seen["ua"] = req.get_header("User-agent")
             seen["timeout"] = timeout
             return Resp(b"SYMBOL\n")
-        real = mf.urllib.request.urlopen
-        mf.urllib.request.urlopen = fake
+        real = mf._urlopen
+        mf._urlopen = fake
         try:
             mf.http_get(mf.EQUITY_L_URL)
         finally:
-            mf.urllib.request.urlopen = real
+            mf._urlopen = real
         self.assertEqual(seen, {"ua": "day-trader-skill/2.0", "timeout": 20})
 
 

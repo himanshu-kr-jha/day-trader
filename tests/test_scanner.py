@@ -348,9 +348,18 @@ class Orb(unittest.TestCase):
         # HDFCBANK's is 858.00 to 864.45; the 10:05 bar closed 865.80, at 10:10 AM.
         self.assertEqual(hits, [
             {"symbol": "SBIN", "setups": ["orb"], "price": 1142.5, "at": "9:40 AM", "bar_start": "09:35",
-             "bar_index": 4, "or_high": 1141.35, "or_low": 1131.95, "pct_over": 0.1},
+             "bar_index": 4, "or_high": 1141.35, "or_low": 1131.95, "pct_over": 0.1, "breadth": 0.8},
             {"symbol": "HDFCBANK", "setups": ["orb"], "price": 865.8, "at": "10:10 AM", "bar_start": "10:05",
-             "bar_index": 10, "or_high": 864.45, "or_low": 858.0, "pct_over": 0.16}])
+             "bar_index": 10, "or_high": 864.45, "or_low": 858.0, "pct_over": 0.16, "breadth": 0.6}])
+        # breadth: the share of the five charts above their 9:15 close, bar by bar
+        self.assertEqual([counts["breadth"][k] for k in ("09:15", "09:25", "09:30", "09:35", "10:10")],
+                         [0.0, 0.2, 0.6, 0.8, 0.6])
+
+    def test_focus_keeps_the_breadth_of_everything(self):
+        day, cutoff = scan.orb_window(scan.parse_now("2026-11-27 10:15"), None, 15, datetime.time(14, 30))
+        hits, counts, _ = scan.scan_orb(self.data, FIVE, day, cutoff, 15, 0, 0, focus={"HDFCBANK"})
+        self.assertEqual([h["symbol"] for h in hits], ["HDFCBANK"])
+        self.assertEqual((counts["scanned"], counts["breadth"]["09:35"]), (5, 0.8))
 
     def test_max_price_drops_sbin_and_keeps_hdfcbank(self):
         day, cutoff = scan.orb_window(scan.parse_now("2026-11-27 10:15"), None, 15, datetime.time(14, 30))

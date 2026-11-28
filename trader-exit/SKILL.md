@@ -127,6 +127,11 @@ An ATR stop adds `atr` and `atr_bars`.
 
 It never places an order, never sizes a position, never widens a stop to make a plan pass, and never calls a stop a guarantee.
 
+## Defaults from the config
+
+`trader/config.json` can set `"default_stop"` (for example `"or-low"`) and `"default_target"` (for example `"2R"`).
+A plan with no `--stop` or `--target` uses them, so the user's chosen rule is applied every time.
+
 ## Safety
 
 - Education and tooling, not financial advice and not investment advice.

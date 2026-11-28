@@ -88,10 +88,14 @@ SOURCE = {"Online_announcements": "NSE announcement", "Board_Meetings": "NSE boa
           "Corporate_action": "NSE corporate action", "Sast_Regulation29": "NSE SAST Reg 29",
           "Insider_Trading": "NSE insider trading"}
 
+RESULTS_RE = (r"financial results?|\bearnings\b|"
+              r"(?<!voting )(?<!ballot )(?<!e-voting )\bresults\b"
+              r"(?! of (?:the )?(?:postal ballot|e-?voting|remote e-?voting|voting|AGM|EGM|annual general))")
+
 # (tag, what it matches in the subject + description, what makes it important or None)
 RULES = [
-    ("earnings", r"financial results?|\bresults\b|\bearnings\b",
-     r"financial results?|\bresults\b|\bearnings\b"),
+    # "results" alone is earnings, but not postal-ballot / e-voting / AGM voting results
+    ("earnings", RESULTS_RE, RESULTS_RE),
     ("board meeting", r"board meeting|outcome of board|meeting of the board", None),
     ("corporate action", r"\bdividend|\bbonus\b|\bsplit\b|sub-division|\brights? (?:issue|basis|entitlement)|"
                          r"buy ?back|record date|\bex-date|consolidation of (?:shares|face value)|demerger",

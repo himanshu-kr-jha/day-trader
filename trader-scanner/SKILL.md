@@ -109,6 +109,15 @@ Yahoo's NSE 5-minute bars often have a null 3:20 PM bar, which does not matter h
 A bar off the 5-minute grid (the live tick) is dropped, and a bar counts only once it is complete (start + 5 minutes).
 Before 9:35 AM IST, on a weekend or NSE holiday, after the 3:30 PM close, or after `no_entries_after` (an expired setup) it prints one plain line and writes nothing.
 
+## The user's own strategy
+
+Before any scan, read `trader/config.json`.
+If it has a `"strategy"` note, follow it: it is the rule the user chose, and it beats the defaults here.
+If `trader/focus.txt` exists, pass `--focus trader/focus.txt` to `orb`: every chart still counts toward the market breadth, but only those symbols can be hits.
+Every ORB hit carries `breadth`: the share of all scanned charts above their 9:15 close at that bar.
+When the strategy asks for breadth above 50%, a hit at 50% or below is a skip, and say so plainly.
+When several hits qualify, take the earliest trigger; on a tie, the most traded stock.
+
 ## Small accounts
 
 The scanner leaves out stocks that cost more than one share the account can buy.

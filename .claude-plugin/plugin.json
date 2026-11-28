@@ -1,7 +1,7 @@
 {
   "name": "nse-day-trader",
-  "description": "15 Claude skills for NSE stocks: day trade with a scanner, entry timer, exit planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, and never place an order without your yes.",
-  "version": "3.0.0",
+  "description": "16 Claude skills for NSE stocks: day trade with a scanner, entry timer, exit planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, run a self-improving paper bot, and never place an order without your yes.",
+  "version": "3.1.0",
   "author": {
     "name": "Jake Schincariol (original US pack), NSE port",
     "url": "https://github.com/Jakeschincariol/day-trader-skill"

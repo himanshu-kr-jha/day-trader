@@ -278,6 +278,18 @@ class Cli(unittest.TestCase):
         with open(os.path.join("trader", "plan.json"), encoding="utf-8") as fh:
             return json.load(fh)
 
+    def test_config_sets_the_default_stop_and_target(self):
+        self.write(os.path.join("trader", "entry.json"), SBIN_ENTRY)
+        self.write(os.path.join("trader", "config.json"), {"default_stop": "or-low", "default_target": "2R"})
+        code, text, err = self.plan("--write")
+        self.assertEqual(code, 0, err)
+        p = self.read_plan()
+        # the range low 1131.95 down to the ₹0.10 tick, then 2 x 10.60 above the entry
+        self.assertEqual((p["stop"], p["stop_rule"], p["risk_per_share"], p["target"], p["target_r"]),
+                         (1131.9, "or_low", 10.6, 1163.7, 2.0))
+        code, text, err = self.plan("--stop", "or-mid", "--target", "1R", "--write")
+        self.assertEqual((self.read_plan()["stop"], self.read_plan()["target"]), (1136.6, 1148.4))
+
     def test_entry_to_plan_end_to_end(self):
         self.write(os.path.join("trader", "entry.json"), SBIN_ENTRY)
         code, text, err = self.plan("--stop", "or-mid", "--target", "1R", "--write")

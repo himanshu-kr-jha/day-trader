@@ -57,10 +57,12 @@ import argparse
 import csv
 import datetime
 import hashlib
+import http.client
 import io
 import json
 import os
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -727,9 +729,46 @@ def parse_equity_list(text):
     return out
 
 
+def _connect_ipv4_first(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, *args, **kw):
+    """socket.create_connection, but IPv4 addresses first. NSE's archive host also
+    publishes IPv6 addresses; where IPv6 has no route, trying them first costs a
+    full timeout per request before IPv4 gets a turn."""
+    host, port = address
+    infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    infos.sort(key=lambda i: i[0] != socket.AF_INET)
+    err = None
+    for family, kind, proto, _, addr in infos:
+        sock = socket.socket(family, kind, proto)
+        try:
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(addr)
+            return sock
+        except OSError as exc:
+            err = exc
+            sock.close()
+    raise err or OSError("no address for %s" % host)
+
+
+class _IPv4FirstHTTPS(http.client.HTTPSConnection):
+    def __init__(self, *args, **kw):
+        http.client.HTTPSConnection.__init__(self, *args, **kw)
+        self._create_connection = _connect_ipv4_first
+
+
+class _IPv4FirstHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_IPv4FirstHTTPS, req, context=self._context)
+
+
+_urlopen = urllib.request.build_opener(_IPv4FirstHandler()).open   # tests swap this one
+
+
 def http_get(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": NSE_UA, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with _urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
 
 

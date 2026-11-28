@@ -729,15 +729,19 @@ def orb_window(now_utc, at, or_minutes, until, explicit_day=None):
 
 
 def scan_orb(stage1, symbols, day, cutoff, or_minutes, min_price=0.0, min_volume=0, confirm=None,
-             max_confirm=None, min_turnover=0.0, max_price=None):
+             max_confirm=None, min_turnover=0.0, max_price=None, focus=None):
     """stage1 = {SYM: series} with closes (spark or v8). confirm(sym) -> series with highs/lows
     (None = use the stage-1 series). With confirm and max_confirm, only the max_confirm most
     traded candidates (price x volume so far) are confirmed; the rest are counted as unconfirmed.
+    focus: a set of symbols; every scanned chart still counts toward the breadth, but only these
+    can be hits. counts["breadth"] = {bar start "HH:MM": share of the scanned charts whose close
+    is above their 9:15 bar's close}, and each hit carries the breadth at its trigger bar.
     Returns (hits, counts, failed {sym: why})."""
     n_range = or_minutes // BAR_MIN
     counts = {"requested": len(symbols), "fetched": 0, "unusable": 0, "illiquid": 0, "too_dear": 0,
               "scanned": 0, "candidates": 0, "confirmed": 0, "unconfirmed": 0}
     hits, failed, cands = [], {}, []
+    above = {}
     for sym in symbols:
         s = stage1.get(sym)
         if not s:
@@ -758,6 +762,14 @@ def scan_orb(stage1, symbols, day, cutoff, or_minutes, min_price=0.0, min_volume
             counts["too_dear"] += 1
             continue
         counts["scanned"] += 1
+        c0 = bars[0]["c"]
+        for b in bars:
+            k = b["start"].strftime("%H:%M")
+            a = above.setdefault(k, [0, 0])
+            a[0] += b["c"] > c0
+            a[1] += 1
+        if focus is not None and sym not in focus:
+            continue
         if orb_candidate(bars, n_range):
             cands.append((sym, bars, last * vol))
     counts["candidates"] = len(cands)
@@ -780,11 +792,14 @@ def scan_orb(stage1, symbols, day, cutoff, or_minutes, min_price=0.0, min_volume
         counts["confirmed"] += 1
         h = orb_hit(full, n_range)
         if h:
+            b = above.get(h["bar_start"])
+            h["breadth"] = round(b[0] / b[1], 2) if b and b[1] else None
             hits.append(dict({"symbol": sym, "setups": ["orb"]}, **h))
     hits.sort(key=lambda x: (x["_t"], x["symbol"]))
     for h in hits:
         del h["_t"]
     counts["hits"] = len(hits)
+    counts["breadth"] = {k: round(a[0] / a[1], 2) for k, a in sorted(above.items()) if a[1]}
     return hits, counts, failed
 
 
@@ -1115,8 +1130,12 @@ def cmd_orb(a):
             if len(done) % 50 == 0:
                 progress(a, "  stage 2: %d v8 charts so far" % len(done))
             return parse_chart(yahoo_get(chart_path(sym, rng, "%dm" % BAR_MIN)), sym)
+    focus = None
+    if a.focus:
+        focus = {line.split("|")[0].strip().upper() for line in open(a.focus, encoding="utf-8")
+                 if line.strip() and not line.startswith("#")}
     hits, counts, failed2 = scan_orb(data, symbols, day, cutoff, a.or_minutes, a.min_price, a.min_volume, confirm,
-                                     a.max_confirm, a.min_turnover * CRORE, max_price)
+                                     a.max_confirm, a.min_turnover * CRORE, max_price, focus)
     failed = dict(failed or {})
     failed.update(failed2)
     nfailed = len([s for s in symbols if s in failed])
@@ -1125,6 +1144,7 @@ def cmd_orb(a):
            "as_of": as_of, "universe": len(symbols), "scanned": counts["scanned"], "failed": nfailed,
            "unconfirmed": counts["unconfirmed"], "source": "yahoo", "exchange": "NSE", "currency": "INR",
            "or_minutes": a.or_minutes, "interval": "%dm" % BAR_MIN,
+           "breadth": counts["breadth"], "focus": os.path.basename(a.focus) if a.focus else None,
            "filters": {"min_price": a.min_price, "min_volume": a.min_volume, "min_turnover_crore": a.min_turnover,
                        "max_price": max_price},
            "note": NOTE, "hits": hits}
@@ -1146,6 +1166,13 @@ def cmd_orb(a):
     if counts["too_dear"]:
         print("Left out %s priced over %s, more than one share costs in your account (--max-price 0 shows them)."
               % (count(counts["too_dear"]), inr(max_price)))
+    if counts["breadth"]:
+        k = max(counts["breadth"])
+        print("Market breadth at the %s bar: %.0f%% of %s scanned charts are above their 9:15 close%s."
+              % (k, 100 * counts["breadth"][k], count(counts["scanned"]),
+                 "" if counts["breadth"][k] > 0.5 else " (under half: a weak tape for breakouts)"))
+    if a.focus:
+        print("Hits only from the %s focus list." % os.path.basename(a.focus))
     if counts["unconfirmed"]:
         print("PARTIAL: %s more candidates were not checked (only the %s most traded are; --max-confirm 0 "
               "checks all)." % (count(counts["unconfirmed"]), count(a.max_confirm)))
@@ -1154,8 +1181,9 @@ def cmd_orb(a):
               % (len(hits), ("the %s checked" % count(counts["confirmed"])) if counts["unconfirmed"]
                  else count(counts["scanned"]), clock_label(cutoff)))
         for h in hits[:a.show]:
-            print("  %8s  %-11s %12s  range %s to %s  %+.2f%% over" % (
-                h["at"], h["symbol"], inr(h["price"]), _p(h["or_low"]), _p(h["or_high"]), h["pct_over"]))
+            print("  %8s  %-11s %12s  range %s to %s  %+.2f%% over%s" % (
+                h["at"], h["symbol"], inr(h["price"]), _p(h["or_low"]), _p(h["or_high"]), h["pct_over"],
+                ("  breadth %.0f%%" % (100 * h["breadth"])) if h.get("breadth") is not None else ""))
         if len(hits) > a.show:
             print("  ... and %d more in the watchlist (--show N for more)." % (len(hits) - a.show))
     else:
@@ -1215,6 +1243,8 @@ def main(argv=None):
     p.add_argument("--max-confirm", type=int, default=MAX_CONFIRM,
                    help="v8 charts to fetch in stage 2, most traded first (%d; 0 = all)" % MAX_CONFIRM)
     p.add_argument("--at", help="cut the clock at this IST time, HH:MM")
+    p.add_argument("--focus", metavar="FILE",
+                   help="only these symbols can be hits (one SYMBOL a line); the whole universe still sets the breadth")
     p.add_argument("--until", help="no new entries after HH:MM (default: config no_entries_after, %s)"
                    % DEFAULT_UNTIL)
     a = ap.parse_args(argv)

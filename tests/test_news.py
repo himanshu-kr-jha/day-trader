@@ -157,6 +157,22 @@ class Matching(unittest.TestCase):
         self.assertEqual(one("Declaration of NAV")["tags"], [])
 
 
+class ResultsAreNotVotes(unittest.TestCase):
+    """Real NSE texts from 2026-11-28: postal-ballot voting results are not earnings."""
+
+    def test_voting_results_are_not_earnings(self):
+        import re
+        r = re.compile(news.RESULTS_RE, re.I)
+        for text in ("Swiggy Limited has submitted the Exchange a copy Srutinizers report of Postal Ballot. "
+                     "Further, the company has informed the Exchange regarding voting results.",
+                     "Piramal Finance Limited has submitted Postal Ballot results along with copy of "
+                     "Scrutinizer's report", "Results of the e-voting at the AGM"):
+            self.assertIsNone(r.search(text), text)
+        for text in ("Outcome of Board Meeting - Financial Results for the quarter ended September 30, 2026",
+                     "Board meeting to consider and approve the results", "Q2 earnings call"):
+            self.assertIsNotNone(r.search(text), text)
+
+
 class Check(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

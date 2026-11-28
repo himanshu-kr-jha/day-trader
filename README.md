@@ -1,6 +1,6 @@
 # The Day Trader skill for NSE
 
-15 Claude skills for NSE stocks: day trade with a scanner, entry timer, exit planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, and never place an order without your yes.
+16 Claude skills for NSE stocks: day trade with a scanner, entry timer, exit planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, run a self-improving paper bot, and never place an order without your yes.
 
 This is a port of Jake Schincariol's [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) and [trader-skill](https://github.com/Jakeschincariol/trader-skill) from US stocks to India's National Stock Exchange (NSE) cash market.
 Both packs are merged into one: the day-trading skills and the investing skills share one budget, one risk check and one paper broker.
@@ -24,7 +24,7 @@ Project-local instead of global: copy the same folders into your repo's `.claude
 Restart Claude Code and the commands show up as `/trader-scanner`, `/trader-budget` and so on.
 The tools need Python 3.8 or newer and nothing to pip install.
 
-## The fifteen
+## The sixteen
 
 Day trading (intraday, MIS):
 
@@ -49,6 +49,7 @@ Research and investing (delivery, CNC):
 | `/trader-copycat` | Fund Copycat | Reads a mutual fund scheme's monthly portfolio file and turns its NSE stocks into weights you can copy, with what it bought, added, trimmed and sold since last month. |
 | `/trader-screener` | Stock Screener | Screens companies against your own rules (growth, margins, P/E, sector) and ranks what passes. |
 | `/trader-rebalance` | Rebalancer | Brings the portfolio back to its target weights in whole shares, only past your drift band, with delivery charges counted. |
+| `/trader-auto` | Paper Bot | Trades the champion strategy on paper by itself every session, re-tests a strategy grid every night without lookahead, forward-tests challengers, and proposes a switch only you can approve. |
 | `/trader-tax` | Tax Lots | Tracks FIFO lots, STCG and LTCG under Indian rules, the ₹1.25 lakh LTCG exemption, loss set-off and harvesting, and keeps intraday P&L separate as speculative income. |
 
 ## How to use it
@@ -183,6 +184,7 @@ trader-copycat/     SKILL.md, mfport.py, targets.example.json
 trader-screener/    SKILL.md, screen.py, rules.example.json
 trader-rebalance/   SKILL.md, rebalance.py
 trader-tax/         SKILL.md, lots.py, portfolio.example.json
+trader-auto/        SKILL.md, auto.py, engine.py, review-prompt.md
 tests/              unittest suite + offline fixtures
 ```
 

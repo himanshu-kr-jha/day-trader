@@ -51,9 +51,11 @@ show 0 = a plan exists.
 import argparse
 import datetime
 import gzip
+import http.client
 import json
 import os
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -416,9 +418,46 @@ def yahoo_symbol(sym):
     return urllib.parse.quote(sym.strip().upper() + ".NS", safe=".-")
 
 
+def _connect_ipv4_first(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, *args, **kw):
+    """socket.create_connection, but IPv4 addresses first. NSE's archive host also
+    publishes IPv6 addresses; where IPv6 has no route, trying them first costs a
+    full timeout per request before IPv4 gets a turn."""
+    host, port = address
+    infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    infos.sort(key=lambda i: i[0] != socket.AF_INET)
+    err = None
+    for family, kind, proto, _, addr in infos:
+        sock = socket.socket(family, kind, proto)
+        try:
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(addr)
+            return sock
+        except OSError as exc:
+            err = exc
+            sock.close()
+    raise err or OSError("no address for %s" % host)
+
+
+class _IPv4FirstHTTPS(http.client.HTTPSConnection):
+    def __init__(self, *args, **kw):
+        http.client.HTTPSConnection.__init__(self, *args, **kw)
+        self._create_connection = _connect_ipv4_first
+
+
+class _IPv4FirstHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_IPv4FirstHTTPS, req, context=self._context)
+
+
+_urlopen = urllib.request.build_opener(_IPv4FirstHandler()).open   # tests swap this one
+
+
 def _open_url(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with _urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
 
 
@@ -584,7 +623,7 @@ def read_json(path, what):
 
 
 def read_config(path):
-    cfg = dict(DEFAULTS, holidays={}, tick_size={})
+    cfg = dict(DEFAULTS, holidays={}, tick_size={}, default_stop=None, default_target=None)
     if path and os.path.exists(path):
         doc = read_json(path, "config")
         for k in list(cfg):
@@ -663,9 +702,9 @@ def build_plan(a, now_utc):
         if info["setup"] != "orb":
             raise PlanError("a %s setup has no opening-range stop to default to: give --stop price:X, pct:X or atr:K"
                             % info["setup"])
-        stop_text = "or-mid"
+        stop_text = cfg.get("default_stop") or "or-mid"
     stop_rule, stop_param = parse_stop(stop_text)
-    target_rule, target_param = parse_target(a.target or "2R")
+    target_rule, target_param = parse_target(a.target or cfg.get("default_target") or "2R")
     if info["date"]:
         try:
             day = datetime.date.fromisoformat(str(info["date"]))
@@ -809,8 +848,8 @@ def main(argv=None):
     p.add_argument("--entry-bar", type=int)
     p.add_argument("--interval", choices=["5m", "1m"])
     p.add_argument("--side", default="buy", choices=["buy", "long", "sell", "short"], help="buy only")
-    p.add_argument("--stop", help="or-mid (orb default), or-low, price:X, pct:X, atr:K")
-    p.add_argument("--target", help="2R (default), 1R, 1.5R, price:X")
+    p.add_argument("--stop", help="or-mid (orb default, or config \"default_stop\"), or-low, price:X, pct:X, atr:K")
+    p.add_argument("--target", help="2R (default, or config \"default_target\"), 1R, 1.5R, price:X")
     p.add_argument("--flat-by", help="HH:MM IST (default: config flat_by, 15:10)")
     p.add_argument("--config", default="trader/config.json")
     p.add_argument("--offline", metavar="PATH", help="saved Yahoo chart JSON (or a folder) for an atr stop")
