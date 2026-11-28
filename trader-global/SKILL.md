@@ -48,6 +48,12 @@ python3 "${CLAUDE_SKILL_DIR}/gbot.py" promote GOLD 'ID' --yes     # only after t
 python3 "${CLAUDE_SKILL_DIR}/gbot.py" install-timers --enable
 ```
 
+## The live view
+
+`live.py` serves a page at http://127.0.0.1:8765 (this machine only) that refreshes every 15 seconds: both paper bots, open positions marked to the latest Bitcoin and gold prices, open P&L, distance to the stop, and the bots' events.
+It reads the bots' files and changes nothing.
+It runs as the systemd user service `trader-live.service`; if the user asks to see the bots live, give them that address.
+
 ## How it trades and how it is judged
 
 - A decision is made at an hourly close and filled at the next hour's open plus half the spread.
