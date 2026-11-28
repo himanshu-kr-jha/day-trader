@@ -1,0 +1,17 @@
+{
+  "orders": [
+    {"at": "2026-11-25T09:40:02+05:30", "date": "2026-11-25", "status": "filled", "symbol": "INFY", "side": "BUY",
+     "qty": 53, "price": 1149.0, "paper": true, "product": "MIS", "day_trade": true, "kind": "entry"},
+    {"at": "2026-11-25T15:10:01+05:30", "date": "2026-11-25", "status": "filled", "symbol": "INFY", "side": "SELL",
+     "qty": 53, "price": 1127.8, "paper": true, "product": "MIS", "day_trade": true, "kind": "exit", "reason": "flat",
+     "avg_buy": 1149.0, "gross_pnl": -1123.6, "charges": 63.86, "realized_pnl": -1187.46},
+    {"at": "2026-11-26T09:40:03+05:30", "date": "2026-11-26", "status": "filled", "symbol": "INFY", "side": "BUY",
+     "qty": 40, "price": 1157.6, "paper": true, "product": "MIS", "day_trade": true, "kind": "entry"},
+    {"at": "2026-11-26T15:10:02+05:30", "date": "2026-11-26", "status": "filled", "symbol": "INFY", "side": "SELL",
+     "qty": 40, "price": 1180.7, "paper": true, "product": "MIS", "day_trade": true, "kind": "exit", "reason": "target",
+     "avg_buy": 1157.6, "gross_pnl": 924.0, "charges": 49.69, "realized_pnl": 874.31},
+    {"at": "2026-11-26T14:00:05+05:30", "date": "2026-11-26", "status": "filled", "symbol": "SBIN", "side": "SELL",
+     "qty": 5, "price": 1135.95, "paper": true, "product": "CNC", "day_trade": false, "kind": "exit",
+     "avg_buy": 270.0, "gross_pnl": 4329.75, "charges": 23.42, "realized_pnl": 4306.33}
+  ]
+}

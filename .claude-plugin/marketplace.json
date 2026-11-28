@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nse-day-trader",
+  "description": "The Day Trader skill pack, ported to India's NSE cash market",
+  "owner": {
+    "name": "NSE port of Jake Schincariol's day-trader-skill"
+  },
+  "plugins": [
+    {
+      "name": "nse-day-trader",
+      "description": "Fifteen Claude skills for NSE: chart scanner, NSE announcements monitor, entry timer, exit planner, a time machine that replays 10,000 sessions, risk and budget managers with Indian charges, a paper-only order executor (never without your yes), price alerts, earnings analyst, bulk/block/insider deals tracker, mutual fund copycat, screener, Indian capital-gains tax lots and rebalancer.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

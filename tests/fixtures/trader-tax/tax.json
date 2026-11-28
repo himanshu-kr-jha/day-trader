@@ -1,0 +1,27 @@
+{
+  "realized": [
+    {
+      "date": "2026-03-30",
+      "symbol": "HDFCBANK",
+      "shares": 40,
+      "short": 0,
+      "long": 52000.0,
+      "note": "FY 2025-26: sold on the last trading day before 1 April"
+    },
+    {
+      "date": "2026-06-15",
+      "symbol": "ITC",
+      "shares": 200,
+      "short": 0,
+      "long": 58000.0,
+      "note": "booked at another broker this FY"
+    },
+    {
+      "date": "2026-08-20",
+      "symbol": "WIPRO",
+      "shares": 100,
+      "short": 12000.0,
+      "long": 0
+    }
+  ]
+}

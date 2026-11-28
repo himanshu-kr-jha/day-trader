@@ -1,0 +1,18 @@
+SYNTHETIC TEST FILE - a made-up layout to test the header heuristics; not a real AMC disclosure,,,,,
+Example Equity Fund (An open ended equity scheme),,,,,
+Portfolio as of 31-Oct-2026,,,,,
+Company / Issuer / Instrument Name,ISIN,Industry / Rating,Quantity,Market Value,% of
+,,,,(Rs. Crore),NAV
+EQUITY & EQUITY RELATED,,,,,
+Reliance Industries Ltd.,INE002A01018,Petroleum Products,"10,00,000",150.00,30.00
+HDFC Bank Ltd.,INE040A01034,Banks,"8,00,000",100.00,20.00
+Mahindra & Mahindra Ltd.,INE101A01026,Automobiles,"2,50,000",75.00,15.00
+Example BSE Only Ltd.,INE999Z01019,Textiles,"5,000",25.00,5.00
+Infosys Ltd.,INE009A01021,IT - Software,"3,00,000",50.00,10.00
+Infosys Ltd.,INE009A01021,IT - Software,"1,00,000",16.67,3.33
+Sub Total,,,,416.67,83.33
+DEBT INSTRUMENTS,,,,,
+7.50% Example NCD 2028,INE296A07RS1,CRISIL AAA,500,50.00,10.00
+TREPS / Reverse Repo,,,,25.00,5.00
+Net Current Assets,,,,8.33,1.67
+Grand Total,,,,500.00,100.00

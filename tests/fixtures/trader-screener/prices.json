@@ -1,0 +1,7 @@
+{
+  "as_of": "2026-11-27T10:00:00Z",
+  "source": "yahoo",
+  "note": "NSE regular-session closes on 2026-11-27 from query2.finance.yahoo.com/v8/finance/chart/<SYM>.NS (range=5d, interval=1d), fetched 2026-11-28",
+  "prices": {"RELIANCE": 1382.6, "TCS": 2572.5, "SBIN": 1123.9, "HDFCBANK": 857.25, "M&M": 3450.0,
+             "ITC": 304.7, "BHARTIARTL": 2067.9, "SUNPHARMA": 1899.9}
+}

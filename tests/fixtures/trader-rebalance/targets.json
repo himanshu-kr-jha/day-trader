@@ -1,0 +1,31 @@
+{
+  "source": "example weights for a long-term split across five Nifty 50 stocks (as trader-budget/targets.example.json, not a recommendation)",
+  "as_of": "2025-11-27",
+  "weights": [
+    {
+      "symbol": "RELIANCE",
+      "name": "Reliance Industries",
+      "weight": 30
+    },
+    {
+      "symbol": "HDFCBANK",
+      "name": "HDFC Bank",
+      "weight": 25
+    },
+    {
+      "symbol": "INFY",
+      "name": "Infosys",
+      "weight": 20
+    },
+    {
+      "symbol": "TCS",
+      "name": "Tata Consultancy Services",
+      "weight": 15
+    },
+    {
+      "symbol": "SBIN",
+      "name": "State Bank of India",
+      "weight": 10
+    }
+  ]
+}

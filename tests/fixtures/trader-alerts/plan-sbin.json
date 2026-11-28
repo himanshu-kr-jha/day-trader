@@ -1,0 +1,21 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "SBIN",
+  "side": "buy",
+  "date": "2026-11-27",
+  "setup": "orb",
+  "entry": 1142.5,
+  "entry_time": "09:35",
+  "entry_bar": 4,
+  "interval": "5m",
+  "opening_range": {"high": 1141.35, "low": 1131.95, "minutes": 15},
+  "stop": 1136.6,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 1154.3,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 5.9,
+  "reward_risk": 2.0,
+  "flat_by": "15:10"
+}

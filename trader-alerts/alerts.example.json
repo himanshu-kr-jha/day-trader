@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {"id": "opening-bell", "type": "opening_bell"},
+    {"id": "sbin-plan-stop", "symbol": "SBIN", "type": "stop", "price": 1136.6, "note": "plan stop: opening-range midpoint", "date": "2026-11-27"},
+    {"id": "sbin-plan-target", "symbol": "SBIN", "type": "target", "price": 1154.3, "note": "plan target: 2R (two times the risk)", "date": "2026-11-27"},
+    {"id": "sbin-flat-by", "symbol": "SBIN", "type": "time", "at": "15:10", "label": "flat by close", "date": "2026-11-27"},
+    {"id": "tcs-move-3", "symbol": "TCS", "type": "pct_move", "pct": 3}
+  ]
+}

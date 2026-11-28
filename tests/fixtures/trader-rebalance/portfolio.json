@@ -1,0 +1,70 @@
+{
+  "cash": 10095.05,
+  "positions": [
+    {
+      "symbol": "RELIANCE",
+      "shares": 15,
+      "lots": [
+        {
+          "id": "RELIANCE-1",
+          "date": "2025-11-27",
+          "shares": 15,
+          "price": 1563.4,
+          "cost": 23451.0
+        }
+      ]
+    },
+    {
+      "symbol": "HDFCBANK",
+      "shares": 23,
+      "lots": [
+        {
+          "id": "HDFCBANK-1",
+          "date": "2025-11-27",
+          "shares": 23,
+          "price": 1009.5,
+          "cost": 23218.5
+        }
+      ]
+    },
+    {
+      "symbol": "INFY",
+      "shares": 12,
+      "lots": [
+        {
+          "id": "INFY-1",
+          "date": "2025-11-27",
+          "shares": 12,
+          "price": 1566.4,
+          "cost": 18796.8
+        }
+      ]
+    },
+    {
+      "symbol": "TCS",
+      "shares": 5,
+      "lots": [
+        {
+          "id": "TCS-1",
+          "date": "2025-11-27",
+          "shares": 5,
+          "price": 3136.6,
+          "cost": 15683.0
+        }
+      ]
+    },
+    {
+      "symbol": "SBIN",
+      "shares": 9,
+      "lots": [
+        {
+          "id": "SBIN-1",
+          "date": "2025-11-27",
+          "shares": 9,
+          "price": 972.85,
+          "cost": 8755.65
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "source": "Parag Parikh Flexi Cap Fund monthly portfolio as on 2026-10-31 (PPFCF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx, sheet PPFCF)",
+  "as_of": "2026-10-31",
+  "scheme": "Parag Parikh Flexi Cap Fund",
+  "file": "PPFCF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx",
+  "sheet": "PPFCF",
+  "sha256": "44c15fc2cfe9e05f0dc297e3ed36ed10737cd889d45962a3bd676c5c3e316695",
+  "net_assets_lakh": 14678453.25,
+  "method": "top 10 NSE-listed stock holdings by % of net assets, pct_of_nav scaled to 100",
+  "breakdown_pct_of_nav": {
+    "equity": 75.25,
+    "equity_unmapped": 0.0,
+    "arbitrage": 1.34,
+    "foreign": 10.07,
+    "reit": 5.9,
+    "debt": 3.79,
+    "fund_units": 0.39,
+    "cash": 3.26
+  },
+  "weights": [
+    {
+      "ticker": "HDFCBANK",
+      "name": "HDFC Bank Limited",
+      "weight": 14.83,
+      "pct_of_nav": 7.49,
+      "isin": "INE040A01034",
+      "industry": "Banks",
+      "quantity": 158729224.0,
+      "value_lakh": 1099676.06
+    },
+    {
+      "ticker": "POWERGRID",
+      "name": "Power Grid Corporation of India Limited",
+      "weight": 11.15,
+      "pct_of_nav": 5.63,
+      "isin": "INE752E01010",
+      "industry": "Power",
+      "quantity": 312022782.0,
+      "value_lakh": 826860.37
+    },
+    {
+      "ticker": "ITC",
+      "name": "ITC Limited",
+      "weight": 10.87,
+      "pct_of_nav": 5.49,
+      "isin": "INE154A01025",
+      "industry": "Diversified FMCG",
+      "quantity": 303340607.0,
+      "value_lakh": 805672.65
+    },
+    {
+      "ticker": "ICICIBANK",
+      "name": "ICICI Bank Limited",
+      "weight": 10.85,
+      "pct_of_nav": 5.48,
+      "isin": "INE090A01021",
+      "industry": "Banks",
+      "quantity": 57517280.0,
+      "value_lakh": 804091.57
+    },
+    {
+      "ticker": "COALINDIA",
+      "name": "Coal India Limited",
+      "weight": 9.8,
+      "pct_of_nav": 4.95,
+      "isin": "INE522F01014",
+      "industry": "Consumable Fuels",
+      "quantity": 186624374.0,
+      "value_lakh": 725968.81
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "name": "Kotak Mahindra Bank Limited",
+      "weight": 9.63,
+      "pct_of_nav": 4.86,
+      "isin": "INE237A01036",
+      "industry": "Banks",
+      "quantity": 154614519.0,
+      "value_lakh": 713700.62
+    },
+    {
+      "ticker": "BAJAJHLDNG",
+      "name": "Bajaj Holdings & Investment Limited",
+      "weight": 9.21,
+      "pct_of_nav": 4.65,
+      "isin": "INE118A01012",
+      "industry": "Finance",
+      "quantity": 6675804.0,
+      "value_lakh": 682066.89
+    },
+    {
+      "ticker": "HCLTECH",
+      "name": "HCL Technologies Limited",
+      "weight": 8.99,
+      "pct_of_nav": 4.54,
+      "isin": "INE860A01027",
+      "industry": "IT - Software",
+      "quantity": 46663705.0,
+      "value_lakh": 666404.37
+    },
+    {
+      "ticker": "M&M",
+      "name": "Mahindra & Mahindra Limited",
+      "weight": 7.82,
+      "pct_of_nav": 3.95,
+      "isin": "INE101A01026",
+      "industry": "Automobiles",
+      "quantity": 20410025.0,
+      "value_lakh": 579705.94
+    },
+    {
+      "ticker": "INFY",
+      "name": "Infosys Limited",
+      "weight": 6.83,
+      "pct_of_nav": 3.45,
+      "isin": "INE009A01021",
+      "industry": "IT - Software",
+      "quantity": 42739573.0,
+      "value_lakh": 506463.94
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Alphabet Inc A",
+      "isin": "US02079K3059",
+      "ticker": null,
+      "pct_of_nav": 3.42,
+      "why": "foreign stocks, not copied"
+    },
+    {
+      "name": "Netflix Inc",
+      "isin": "US64110L1061",
+      "ticker": null,
+      "pct_of_nav": 3.06,
+      "why": "foreign stocks, not copied"
+    },
+    {
+      "name": "Embassy Office Parks REIT",
+      "isin": "INE041025011",
+      "ticker": null,
+      "pct_of_nav": 2.35,
+      "why": "REITs and InvITs, not copied"
+    },
+    {
+      "name": "Amazon Com Inc",
+      "isin": "US0231351067",
+      "ticker": null,
+      "pct_of_nav": 2.17,
+      "why": "foreign stocks, not copied"
+    },
+    {
+      "name": "Knowledge Realty Trust",
+      "isin": "INE1JAR25012",
+      "ticker": null,
+      "pct_of_nav": 2.07,
+      "why": "REITs and InvITs, not copied"
+    },
+    {
+      "name": "Brookfield India Real Estate Trust",
+      "isin": "INE0FDU25010",
+      "ticker": null,
+      "pct_of_nav": 1.48,
+      "why": "REITs and InvITs, not copied"
+    },
+    {
+      "name": "Microsoft Corp",
+      "isin": "US5949181045",
+      "ticker": null,
+      "pct_of_nav": 1.42,
+      "why": "foreign stocks, not copied"
+    },
+    {
+      "name": "Reliance Industries Limited",
+      "isin": "INE002A01018",
+      "ticker": "RELIANCE",
+      "pct_of_nav": 0.28,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Bajaj Finance Limited",
+      "isin": "INE296A01032",
+      "ticker": "BAJFINANCE",
+      "pct_of_nav": 0.25,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Sun Pharmaceutical Industries Limited",
+      "isin": "INE044A01036",
+      "ticker": "SUNPHARMA",
+      "pct_of_nav": 0.11,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Canara Bank",
+      "isin": "INE476A01022",
+      "ticker": "CANBK",
+      "pct_of_nav": 0.09,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Divi's Laboratories Limited",
+      "isin": "INE361B01024",
+      "ticker": "DIVISLAB",
+      "pct_of_nav": 0.09,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "State Bank of India",
+      "isin": "INE062A01020",
+      "ticker": "SBIN",
+      "pct_of_nav": 0.08,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Titan Company Limited",
+      "isin": "INE280A01028",
+      "ticker": "TITAN",
+      "pct_of_nav": 0.08,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "UltraTech Cement Limited",
+      "isin": "INE481G01011",
+      "ticker": "ULTRACEMCO",
+      "pct_of_nav": 0.06,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Oil & Natural Gas Corporation Limited",
+      "isin": "INE213A01029",
+      "ticker": "ONGC",
+      "pct_of_nav": 0.05,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Hindalco Industries Limited",
+      "isin": "INE038A01020",
+      "ticker": "HINDALCO",
+      "pct_of_nav": 0.04,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Hindustan Unilever Limited",
+      "isin": "INE030A01027",
+      "ticker": "HINDUNILVR",
+      "pct_of_nav": 0.04,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Tata Steel Limited",
+      "isin": "INE081A01020",
+      "ticker": "TATASTEEL",
+      "pct_of_nav": 0.04,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Hindustan Aeronautics Limited",
+      "isin": "INE066F01020",
+      "ticker": "HAL",
+      "pct_of_nav": 0.03,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "IndusInd Bank Limited",
+      "isin": "INE095A01012",
+      "ticker": "INDUSINDBK",
+      "pct_of_nav": 0.03,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "TVS Motor Company Limited",
+      "isin": "INE494B01023",
+      "ticker": "TVSMOTOR",
+      "pct_of_nav": 0.03,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Eicher Motors Limited",
+      "isin": "INE066A01021",
+      "ticker": "EICHERMOT",
+      "pct_of_nav": 0.02,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Bajaj Finserv Limited",
+      "isin": "INE918I01026",
+      "ticker": "BAJAJFINSV",
+      "pct_of_nav": 0.01,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "JSW Steel Limited",
+      "isin": "INE019A01038",
+      "ticker": "JSWSTEEL",
+      "pct_of_nav": 0.01,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Ashok Leyland Limited",
+      "isin": "INE208A01029",
+      "ticker": "ASHOKLEY",
+      "pct_of_nav": 0.0,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Bharat Electronics Limited",
+      "isin": "INE263A01024",
+      "ticker": "BEL",
+      "pct_of_nav": 0.0,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Grasim Industries Limited",
+      "isin": "INE047A01021",
+      "ticker": "GRASIM",
+      "pct_of_nav": 0.0,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "IDFC First Bank Limited",
+      "isin": "INE092T01019",
+      "ticker": "IDFCFIRSTB",
+      "pct_of_nav": 0.0,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "Tata Consumer Products Limited",
+      "isin": "INE192A01025",
+      "ticker": "TATACONSUM",
+      "pct_of_nav": 0.0,
+      "why": "arbitrage / hedged stock (long share, short future), not copied"
+    },
+    {
+      "name": "DLF Limited",
+      "isin": "INE271C01023",
+      "ticker": "DLF",
+      "pct_of_nav": 3.36,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Bharti Airtel Limited",
+      "isin": "INE397D01024",
+      "ticker": "BHARTIARTL",
+      "pct_of_nav": 3.23,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Tata Consultancy Services Limited",
+      "isin": "INE467B01029",
+      "ticker": "TCS",
+      "pct_of_nav": 3.02,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Axis Bank Limited",
+      "isin": "INE238A01034",
+      "ticker": "AXISBANK",
+      "pct_of_nav": 2.79,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Maruti Suzuki India Limited",
+      "isin": "INE585B01010",
+      "ticker": "MARUTI",
+      "pct_of_nav": 2.55,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Zydus Lifesciences Limited",
+      "isin": "INE010B01027",
+      "ticker": "ZYDUSLIFE",
+      "pct_of_nav": 1.63,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Cipla Limited",
+      "isin": "INE059A01026",
+      "ticker": "CIPLA",
+      "pct_of_nav": 1.35,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Dr. Reddy's Laboratories Limited",
+      "isin": "INE089A01031",
+      "ticker": "DRREDDY",
+      "pct_of_nav": 1.34,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Indraprastha Gas Limited",
+      "isin": "INE203G01027",
+      "ticker": "IGL",
+      "pct_of_nav": 1.19,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Petronet LNG Limited",
+      "isin": "INE347G01014",
+      "ticker": "PETRONET",
+      "pct_of_nav": 0.81,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Zydus Wellness Limited",
+      "isin": "INE768C01028",
+      "ticker": "ZYDUSWELL",
+      "pct_of_nav": 0.7,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Indian Energy Exchange Limited",
+      "isin": "INE022Q01020",
+      "ticker": "IEX",
+      "pct_of_nav": 0.58,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "EID Parry India Limited",
+      "isin": "INE126A01031",
+      "ticker": "EIDPARRY",
+      "pct_of_nav": 0.47,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Indus Towers Limited",
+      "isin": "INE121J01017",
+      "ticker": "INDUSTOWER",
+      "pct_of_nav": 0.43,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Mahanagar Gas Limited",
+      "isin": "INE002S01010",
+      "ticker": "MGL",
+      "pct_of_nav": 0.36,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Narayana Hrudayalaya Limited",
+      "isin": "INE410P01011",
+      "ticker": "NH",
+      "pct_of_nav": 0.23,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Central Depository Services (India) Limited",
+      "isin": "INE736A01011",
+      "ticker": "CDSL",
+      "pct_of_nav": 0.19,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "CIE Automotive India Limited",
+      "isin": "INE536H01010",
+      "ticker": "CIEINDIA",
+      "pct_of_nav": 0.17,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "CMS Info System Limited",
+      "isin": "INE925R01014",
+      "ticker": "CMSINFO",
+      "pct_of_nav": 0.14,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Maharashtra Scooters Limited",
+      "isin": "INE288A01013",
+      "ticker": "MAHSCOOTER",
+      "pct_of_nav": 0.1,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "ICRA Limited",
+      "isin": "INE725G01011",
+      "ticker": "ICRA",
+      "pct_of_nav": 0.08,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Nesco Limited",
+      "isin": "INE317F01035",
+      "ticker": "NESCO",
+      "pct_of_nav": 0.03,
+      "why": "outside the top 10"
+    },
+    {
+      "name": "Swaraj Engines Limited",
+      "isin": "INE277A01016",
+      "ticker": "SWARAJENG",
+      "pct_of_nav": 0.01,
+      "why": "outside the top 10"
+    }
+  ],
+  "caveats": [
+    "A monthly portfolio is a snapshot of the last day of the month, published up to 10 days later. The fund may have bought or sold since.",
+    "Only the fund's NSE-listed Indian stocks are copied. Its cash, debt, foreign stocks, REITs, arbitrage and derivatives are left out, so the copy is more concentrated in stocks than the fund.",
+    "Copying a fund's holdings does not copy its results: you buy later, at other prices, without its cash buffer, its trading inside the month, its costs or its taxes.",
+    "Education and tooling, not investment advice. Consult a SEBI-registered adviser. Nothing here places an order."
+  ]
+}

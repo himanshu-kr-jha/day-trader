@@ -1,0 +1,12 @@
+{
+  "as_of": "2025-11-27T10:00:00Z",
+  "source": "yahoo",
+  "note": "NSE closes on 2025-11-27 from Yahoo Finance chart JSON (query2.finance.yahoo.com/v8/finance/chart/<SYM>.NS, range=1y interval=1d), as in tests/fixtures/nse/*.NS-1d-1y.json",
+  "prices": {
+    "RELIANCE": 1563.4,
+    "HDFCBANK": 1009.5,
+    "INFY": 1566.4,
+    "TCS": 3136.6,
+    "SBIN": 972.85
+  }
+}

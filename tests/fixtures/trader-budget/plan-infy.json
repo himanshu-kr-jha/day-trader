@@ -1,0 +1,21 @@
+{
+  "created_by": "trader-exit",
+  "symbol": "INFY",
+  "side": "buy",
+  "date": "2026-11-25",
+  "setup": "orb",
+  "entry": 1149.0,
+  "entry_time": "09:40",
+  "entry_bar": 4,
+  "interval": "5m",
+  "opening_range": {"high": 1145.7, "low": 1136.2, "minutes": 15},
+  "stop": 1140.9,
+  "stop_rule": "or_mid",
+  "stop_label": "opening-range midpoint",
+  "target": 1165.2,
+  "target_r": 2.0,
+  "target_label": "2R (two times the risk)",
+  "risk_per_share": 8.1,
+  "reward_risk": 2.0,
+  "flat_by": "15:10"
+}

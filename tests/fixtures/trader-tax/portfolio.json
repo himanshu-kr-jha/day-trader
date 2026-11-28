@@ -1,0 +1,19 @@
+{
+  "cash": 50000.0,
+  "positions": [
+    {"symbol": "RELIANCE", "shares": 25, "lots": [
+      {"id": "RELIANCE-1", "date": "2025-11-27", "shares": 10, "price": 1563.4, "cost": 15634.0, "product": "CNC"},
+      {"id": "RELIANCE-2", "date": "2026-04-01", "shares": 15, "price": 1369.2, "cost": 20538.0, "product": "CNC"}]},
+    {"symbol": "TCS", "shares": 13, "lots": [
+      {"id": "TCS-1", "date": "2025-12-03", "shares": 8, "price": 3180.0, "cost": 25440.0, "product": "CNC"},
+      {"id": "TCS-2", "date": "2026-07-01", "shares": 5, "price": 1982.6, "cost": 9913.0, "product": "CNC"}]},
+    {"symbol": "INFY", "shares": 50, "lots": [
+      {"id": "INFY-1", "date": "2024-06-03", "shares": 20, "price": 1450.0, "cost": 29000.0},
+      {"id": "INFY-2", "date": "2025-12-04", "shares": 30, "price": 1597.6, "cost": 47928.0, "product": "CNC"}]},
+    {"symbol": "SBIN", "shares": 70, "lots": [
+      {"id": "SBIN-1", "date": "2017-03-15", "shares": 50, "price": 270.0, "cost": 13500.0, "fmv_2018": 317.0},
+      {"id": "SBIN-2", "date": "2025-12-03", "shares": 20, "price": 951.05, "cost": 19021.0, "product": "CNC"}]},
+    {"ticker": "HDFCBANK", "qty": 20, "lots": [
+      {"id": "HDFCBANK-1", "date": "2026-03-30", "qty": 20, "price": 731.55}]}
+  ]
+}

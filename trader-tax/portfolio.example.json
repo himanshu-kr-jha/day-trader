@@ -1,0 +1,15 @@
+{
+  "cash": 50000.0,
+  "positions": [
+    {"symbol": "RELIANCE", "shares": 10, "lots": [
+      {"id": "RELIANCE-1", "date": "2025-11-27", "shares": 10, "price": 1563.4, "cost": 15634.0, "product": "CNC"}]},
+    {"symbol": "TCS", "shares": 8, "lots": [
+      {"id": "TCS-1", "date": "2025-12-03", "shares": 8, "price": 3180.0, "cost": 25440.0, "product": "CNC"}]},
+    {"symbol": "INFY", "shares": 20, "lots": [
+      {"id": "INFY-1", "date": "2024-06-03", "shares": 20, "price": 1450.0, "cost": 29000.0, "charges": 31.2, "product": "CNC"}]},
+    {"symbol": "SBIN", "shares": 50, "lots": [
+      {"id": "SBIN-1", "date": "2017-03-15", "shares": 50, "price": 270.0, "cost": 13500.0, "fmv_2018": 317.0}]},
+    {"symbol": "HDFCBANK", "shares": 20, "lots": [
+      {"id": "HDFCBANK-1", "date": "2026-03-30", "shares": 20, "price": 731.55, "cost": 14631.0, "product": "CNC"}]}
+  ]
+}
