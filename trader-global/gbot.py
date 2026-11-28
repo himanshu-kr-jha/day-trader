@@ -38,7 +38,7 @@ ASSETS = ("GOLD", "BTC")
 DEFAULT_CONFIG = {
     "paper": True,
     "currency": "USD",
-    "start_capital": 1000.0,
+    "start_capital": 50000.0,     # each sleeve: $100,000 of paper money split between gold and Bitcoin
     "risk_pct": 1.0,              # of the sleeve's equity, lost if the stop fills at the stop
     "max_leverage": 3.0,          # position value at most 3x the sleeve's equity
     "lab_days": 540,              # the rolling window the lab tests on
@@ -371,13 +371,25 @@ def step_all(cfg, now=None):
         rows = [tuple(b) for b in rows]
         strat.prepare(rows)
         if sl is None or sl.get("strategy") != a["champion"]:
-            # a new sleeve, or a promoted strategy: start from the latest bar, never back-trade
+            # A new sleeve, or a promoted strategy, never back-trades. It joins the position the strategy
+            # holds in its own backtest at this bar (or the change it decided on this bar), filled at the
+            # NEXT bar's open with a stop from the current volatility, the same way any new entry is.
             sl = dict(G.new_account(cfg["start_capital"]) if sl is None else sl, strategy=a["champion"],
                       last_t=rows[-1][0], started=iso(rows[-1][0]))
             sl.setdefault("events", [])
+            lo = rows[-1][0] - cfg["lab_days"] * 86400
+            window = [b for b in rows if b[0] >= lo]
+            bt = G.run(G.from_id(a["champion"]), window, cfg["start_capital"], cfg, costs_for(cfg, asset))
+            want = bt["pending"]["want"] if bt.get("pending") else (bt["pos"]["side"] if bt.get("pos") else 0)
+            cur = sl["pos"]["side"] if sl.get("pos") else 0
+            if want != cur:
+                sl["pending"] = {"want": want, "stop_dist": strat.stop_dist(len(rows) - 1), "decided_t": rows[-1][0],
+                                 "joined": True}
+            ev = "%s: paper sleeve of %s on %s; joins the strategy's current stance (%s) at the next bar's open" % (
+                asset, money(sl["equity"]), strat.describe(), {1: "long", -1: "short", 0: "flat"}[want])
+            sl["events"].append(ev)
             write_json(path("sleeves", asset + ".json"), sl)
-            log("%s: paper sleeve on %s from the bar of %s UTC" % (
-                asset, strat.describe(), datetime.datetime.fromtimestamp(rows[-1][0], datetime.timezone.utc)))
+            log(ev)
             continue
         idx = {b[0]: i for i, b in enumerate(rows)}
         start_i = idx.get(sl["last_t"], None)

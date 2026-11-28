@@ -134,6 +134,34 @@ class Cli(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(B.registry()["assets"]["GOLD"]["champion"], other)
 
+    def test_a_new_sleeve_joins_the_backtest_stance_at_the_next_open(self):
+        cfg = B.config()
+        cfg["lab_days"] = 100
+        B.write_json(B.path("bars", "BTC.json"), [list(b) for b in BARS["BTC"][:-1]])
+        B.write_json(B.path("bars", "GOLD.json"), [list(b) for b in BARS["GOLD"]])
+        B.refresh(cfg)
+        champ = B.registry()["assets"]["BTC"]["champion"]
+        rows = BARS["BTC"][:-1]
+        lo = rows[-1][0] - cfg["lab_days"] * 86400
+        bt = G.run(G.from_id(champ), [b for b in rows if b[0] >= lo], cfg["start_capital"], cfg, COSTS["BTC"])
+        want = bt["pending"]["want"] if bt.get("pending") else (bt["pos"]["side"] if bt.get("pos") else 0)
+        real_update = B.update
+        B.update = lambda asset, first=False: B.bars(asset)      # no network in tests
+        try:
+            B.step_all(cfg)
+            sl = B.sleeve_state("BTC")
+            self.assertEqual(sl["equity"], cfg["start_capital"])
+            self.assertIsNone(sl["pos"])                         # nothing fills until the next bar
+            self.assertEqual((sl["pending"] or {}).get("want", 0), want)
+            B.write_json(B.path("bars", "BTC.json"), [list(b) for b in BARS["BTC"]])
+            B.step_all(cfg)
+            sl = B.sleeve_state("BTC")
+            if want:
+                self.assertEqual(sl["pos"]["side"], want)
+                self.assertEqual(sl["pos"]["t"], BARS["BTC"][-1][0])   # filled at the new bar's open
+        finally:
+            B.update = real_update
+
     def test_paper_only(self):
         for f in ("gbot.py", "gengine.py"):
             with open(os.path.join(ROOT, "trader-global", f), encoding="utf-8") as fh:
