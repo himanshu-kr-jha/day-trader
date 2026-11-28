@@ -32,7 +32,10 @@ Legal routes for real money later: gold through NSE gold ETFs (for example GOLDB
 - `trader/global/config.json`: sleeve size, risk per trade (1%), leverage cap (3x), lab window, promotion rules, and the cost estimates for each asset.
   The costs are estimates: gold $0.30 spread per ounce and 0.02% financing a night; Bitcoin 0.05% spread and 0.06% financing a night.
   Ask the user for their broker's numbers and put them there.
-- `trader/global/bars/GOLD.json`, `BTC.json`: hourly bars, two years, extended every hour.
+- `trader/global/bars/GOLD.json`, `BTC.json`: hourly bars, two years; `GOLD-15m.json`, `BTC-15m.json`: 15-minute bars (Bitcoin two years, gold from 60 days back, as Yahoo keeps no more). All extended every 15 minutes.
+- The grid includes six faster strategies on 15-minute bars (5-hour to 1-day breakouts, 5h/20h and 10h/40h EMA trends, RSI(2) dips).
+  On 28 Nov 2026 all six lost over two years of Bitcoin after costs, and on gold they lost from September to early November and won in November, so none qualified; they stay in the lab and earn a challenger slot only by holding up in both halves.
+  If the user asks for scalping, explain with numbers: a typical 1-minute Bitcoin move (about 0.03%) is smaller than one round trip's spread (0.05%), and 1-minute scalping rules lost 75% to 97% in a 30-day test after costs.
 - `trader/global/registry.json`: each asset's champion, challengers and switch history.
 - `trader/global/sleeves/ASSET.json`: each paper sleeve: equity, open position, trades, events.
 - `trader/global/reports/DATE.md`: the daily report, emailed at 07:15 IST.

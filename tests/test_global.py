@@ -146,7 +146,7 @@ class Cli(unittest.TestCase):
         bt = G.run(G.from_id(champ), [b for b in rows if b[0] >= lo], cfg["start_capital"], cfg, COSTS["BTC"])
         want = bt["pending"]["want"] if bt.get("pending") else (bt["pos"]["side"] if bt.get("pos") else 0)
         real_update = B.update
-        B.update = lambda asset, first=False: B.bars(asset)      # no network in tests
+        B.update = lambda asset, first=False, tf=60: B.bars(asset, tf)      # no network in tests
         try:
             B.step_all(cfg)
             sl = B.sleeve_state("BTC")

@@ -131,27 +131,32 @@ def get(url, tries=3):
     raise BotError("%s: %s" % (url.split("?")[0], last))
 
 
-def fetch_btc(since):
-    """Binance's public BTCUSDT 1-hour klines from `since` (epoch seconds), completed bars only."""
+def fetch_btc(since, tf=60):
+    """Binance's public BTCUSDT klines (1h or 15m) from `since` (epoch seconds), completed bars only."""
     out, t = [], since * 1000
     end = now_utc()
+    step = tf * 60
     while True:
-        rows = get("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000&startTime=%d" % t)
+        rows = get("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=%s&limit=1000&startTime=%d"
+                   % ("1h" if tf == 60 else "15m", t))
         if not rows:
             break
         for r in rows:
             ts = r[0] // 1000
-            if ts + G.HOUR <= end:
+            if ts + step <= end:
                 out.append([ts, float(r[1]), float(r[2]), float(r[3]), float(r[4])])
         if len(rows) < 1000:
             break
-        t = rows[-1][0] + G.HOUR * 1000
+        t = rows[-1][0] + step * 1000
     return out
 
 
-def fetch_gold(rng):
-    """Yahoo's COMEX gold futures (GC=F), 1-hour bars, completed bars only, aligned to the hour."""
-    doc = get("https://query2.finance.yahoo.com/v8/finance/chart/GC%%3DF?range=%s&interval=1h" % rng)
+def fetch_gold(rng, tf=60):
+    """Yahoo's COMEX gold futures (GC=F), 1-hour or 15-minute bars, completed bars only, on the grid.
+    Yahoo keeps 15-minute bars for 60 days only; the archive keeps them from then on."""
+    step = tf * 60
+    doc = get("https://query2.finance.yahoo.com/v8/finance/chart/GC%%3DF?range=%s&interval=%s"
+              % (rng, "1h" if tf == 60 else "15m"))
     res = (doc.get("chart") or {}).get("result") or []
     if not res:
         raise BotError("Yahoo has no GC=F data: %s" % (doc.get("chart") or {}).get("error"))
@@ -161,33 +166,47 @@ def fetch_gold(rng):
     out = []
     for i, ts in enumerate(r.get("timestamp") or []):
         o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
-        if None in (o, h, l, c) or ts % G.HOUR or ts + G.HOUR > end:
+        if None in (o, h, l, c) or ts % step or ts + step > end:
             continue
         out.append([ts, o, h, l, c])
     return out
 
 
-def bars(asset):
-    return [tuple(b) for b in (read_json(path("bars", asset + ".json")) or [])]
+def _bars_file(asset, tf):
+    return path("bars", asset + (".json" if tf == 60 else "-%dm.json" % tf))
 
 
-def merge(asset, new):
-    old = {b[0]: list(b) for b in bars(asset)}
+def bars(asset, tf=60):
+    return [tuple(b) for b in (read_json(_bars_file(asset, tf)) or [])]
+
+
+def merge(asset, new, tf=60):
+    old = {b[0]: list(b) for b in bars(asset, tf)}
     for b in new:
         old[b[0]] = b
     rows = [old[t] for t in sorted(old)]
-    write_json(path("bars", asset + ".json"), rows)
+    write_json(_bars_file(asset, tf), rows)
     return rows
 
 
-def update(asset, first=False):
+TIMEFRAMES = (60, 15)
+
+
+def update(asset, first=False, tf=60):
     if asset == "BTC":
-        have = bars("BTC")
-        since = (have[-1][0] + G.HOUR) if have and not first else now_utc() - 730 * 86400
-        rows = merge("BTC", fetch_btc(since))
-    else:
-        rows = merge("GOLD", fetch_gold("730d" if first else "5d"))
-    return rows
+        have = bars("BTC", tf)
+        since = (have[-1][0] + tf * 60) if have and not first else now_utc() - 730 * 86400
+        return merge("BTC", fetch_btc(since, tf), tf)
+    if tf == 60:
+        return merge("GOLD", fetch_gold("730d" if first else "5d"), tf)
+    return merge("GOLD", fetch_gold("60d" if first or len(bars("GOLD", tf)) < 100 else "5d", tf), tf)
+
+
+def update_all(asset, first=False):
+    out = {}
+    for tf in TIMEFRAMES:
+        out[tf] = update(asset, first, tf)
+    return out
 
 
 # ---------------------------------------------------------------- lab, champions, sleeves
@@ -206,13 +225,22 @@ def lab(asset, cfg, now=None):
     split = window[len(window) * 2 // 3][0]
     costs = costs_for(cfg, asset)
     out = []
+    series = {60: window}
+    for tf in TIMEFRAMES:
+        if tf != 60:
+            series[tf] = [b for b in bars(asset, tf) if b[0] >= lo]
     for s in G.grid(asset):
-        acct = G.run(s, window, cfg["start_capital"], cfg, costs)
-        tr = [t for t in acct["trades"] if t["entry_t"] < split]
-        te = [t for t in acct["trades"] if t["entry_t"] >= split]
+        w = series.get(s.tf) or []
+        if len(w) < 500:
+            continue      # not enough bars at this size yet (gold's 15-minute history starts at 60 days)
+        acct = G.run(s, w, cfg["start_capital"], cfg, costs)
+        cut = w[len(w) * 2 // 3][0]   # each bar series splits at its own two-thirds point
+        tr = [t for t in acct["trades"] if t["entry_t"] < cut]
+        te = [t for t in acct["trades"] if t["entry_t"] >= cut]
         dd_test, dd_train = drawdown(te, cfg["start_capital"]), drawdown(tr, cfg["start_capital"])
         st_tr, st_te = G.stats(tr, cfg["start_capital"]), G.stats(te, cfg["start_capital"])
-        out.append({"id": s.id, "name": s.describe(), "train": st_tr, "test": st_te, "test_dd": dd_test,
+        out.append({"id": s.id, "name": s.describe(), "tf": s.tf, "test_from": iso(cut), "bars": len(w),
+                    "train": st_tr, "test": st_te, "test_dd": dd_test,
                     "train_dd": dd_train, "score": G.score(st_tr, st_te, dd_train, dd_test)})
     out.sort(key=lambda r: -r["score"])
     mid = next(i for i, b in enumerate(window) if b[0] >= split)
@@ -244,7 +272,7 @@ def sleeve_state(asset):
 
 
 def forward(asset, sid, since_t, cfg):
-    rows = [tuple(b) for b in bars(asset)]
+    rows = [tuple(b) for b in bars(asset, G.from_id(sid).tf)]
     lo = rows[-1][0] - cfg["lab_days"] * 86400
     window = [b for b in rows if b[0] >= lo]
     acct = G.run(G.from_id(sid), window, cfg["start_capital"], cfg, costs_for(cfg, asset))
@@ -358,9 +386,9 @@ def step_all(cfg, now=None):
     reg = registry()
     for asset in ASSETS:
         try:
-            rows = update(asset)
+            allrows = update_all(asset)
         except BotError as e:
-            log("%s: data problem, skipped this hour: %s" % (asset, e))
+            log("%s: data problem, skipped this step: %s" % (asset, e))
             continue
         a = reg["assets"].get(asset)
         if not a:
@@ -368,7 +396,7 @@ def step_all(cfg, now=None):
             continue
         sl = sleeve_state(asset)
         strat = G.from_id(a["champion"])
-        rows = [tuple(b) for b in rows]
+        rows = [tuple(b) for b in allrows[strat.tf]]
         strat.prepare(rows)
         if sl is None or sl.get("strategy") != a["champion"]:
             # A new sleeve, or a promoted strategy, never back-trades. It joins the position the strategy
@@ -441,7 +469,7 @@ def install_timers(enable):
     d = os.path.expanduser("~/.config/systemd/user")
     os.makedirs(d, exist_ok=True)
     me, py, cwd = os.path.abspath(__file__), sys.executable, os.path.abspath(".")
-    jobs = [("trader-global-step", "trader-global: hourly paper step", "*-*-* *:03:00", "%s %s step" % (py, me)),
+    jobs = [("trader-global-step", "trader-global: paper step every 15 minutes", "*-*-* *:03,18,33,48:00", "%s %s step" % (py, me)),
             ("trader-global-daily", "trader-global: lab and report", "*-*-* 07:15:00 Asia/Kolkata",
              "%s %s daily --mail" % (py, me))]
     for name, desc, cal, cmd in jobs:
@@ -477,14 +505,14 @@ def main(argv=None):
     try:
         if a.cmd == "seed":
             for asset in ASSETS:
-                rows = update(asset, first=True)
-                log("%s: %d hourly bars, %s to %s" % (asset, len(rows), iso(rows[0][0]), iso(rows[-1][0])))
+                for tf, rows in update_all(asset, first=True).items():
+                    log("%s: %d bars of %d minutes, %s to %s" % (asset, len(rows), tf, iso(rows[0][0]), iso(rows[-1][0])))
             return 0
         if a.cmd in ("lab", "daily"):
             if a.cmd == "daily":
                 for asset in ASSETS:
                     try:
-                        update(asset)
+                        update_all(asset)
                     except BotError as e:
                         log("%s: %s" % (asset, e))
             rep, text = refresh(cfg, mail=getattr(a, "mail", False))

@@ -84,6 +84,19 @@ class Strategy(object):
     def stop_dist(self, i):
         return self.params.get("atr_stop", 2.0) * self.atr[i]
 
+    @property
+    def tf(self):
+        """Bar size in minutes: 60 (hourly, the default, not written into the id) or 15."""
+        return int(self.params.get("tf", 60))
+
+    def span(self, n):
+        """n bars as a duration: 96 fifteen-minute bars is '24h'."""
+        mins = n * self.tf
+        return ("%gh" % (mins / 60.0)) if mins >= 60 else ("%dmin" % mins)
+
+    def bars_note(self):
+        return "" if self.tf == 60 else " (%d-min bars)" % self.tf
+
     def describe(self):
         return self.id
 
@@ -96,8 +109,8 @@ class Donchian(Strategy):
 
     def describe(self):
         p = self.params
-        return "Donchian %dh breakout, %dh exit, %gx ATR stop%s" % (p["n"], p["m"], p["atr_stop"],
-                                                                      "" if p["short"] else ", long only")
+        return "Donchian %s breakout, %s exit, %gx ATR stop%s%s" % (
+            self.span(p["n"]), self.span(p["m"]), p["atr_stop"], "" if p["short"] else ", long only", self.bars_note())
 
     def prepare(self, bars):
         Strategy.prepare(self, bars)
@@ -126,8 +139,9 @@ class EMACross(Strategy):
 
     def describe(self):
         p = self.params
-        return "EMA %d/%dh trend, %gx ATR stop%s" % (p["fast"], p["slow"], p["atr_stop"],
-                                                       "" if p["short"] else ", long only")
+        return "EMA %s/%s trend, %gx ATR stop%s%s" % (
+            self.span(p["fast"]), self.span(p["slow"]), p["atr_stop"], "" if p["short"] else ", long only",
+            self.bars_note())
 
     def prepare(self, bars):
         Strategy.prepare(self, bars)
@@ -174,8 +188,8 @@ class RSI2(Strategy):
 
     def describe(self):
         p = self.params
-        return "RSI(2) dip under %d in an uptrend, exit over %d, %gx ATR stop%s" % (
-            p["buy_below"], p["exit_above"], p["atr_stop"], ", shorts too" if p["short"] else "")
+        return "RSI(2) dip under %d in an uptrend, exit over %d, %gx ATR stop%s%s" % (
+            p["buy_below"], p["exit_above"], p["atr_stop"], ", shorts too" if p["short"] else "", self.bars_note())
 
     def prepare(self, bars):
         Strategy.prepare(self, bars)
@@ -269,6 +283,13 @@ def grid(asset):
     if asset == "GOLD":
         for sh in (1, 0):
             out.append(LondonBreakout(short=sh))
+    # the faster challengers, on 15-minute bars: short-term breakouts and trends, and RSI(2) dips.
+    # Same costs and the same judging as everything else.
+    for n, m in ((20, 10), (60, 30), (96, 48)):
+        out.append(Donchian(n=n, m=m, atr_stop=2.0, short=1, tf=15))
+    for f, sl in ((20, 80), (40, 160)):
+        out.append(EMACross(fast=f, slow=sl, atr_stop=2.0, short=1, tf=15))
+    out.append(RSI2(buy_below=10, exit_above=70, trend=200, atr_stop=2.0, short=0, tf=15))
     return out
 
 
