@@ -1,6 +1,6 @@
 # The Day Trader skill for NSE
 
-16 Claude skills for NSE stocks: day trade with a scanner, entry timer, exit planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, run a self-improving paper bot, and never place an order without your yes.
+17 Claude skills for NSE stocks, gold and Bitcoin: day trade with a scanner, entry timer, exit planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, run self-improving paper bots, and never place an order without your yes.
 
 This is a port of Jake Schincariol's [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) and [trader-skill](https://github.com/Jakeschincariol/trader-skill) from US stocks to India's National Stock Exchange (NSE) cash market.
 Both packs are merged into one: the day-trading skills and the investing skills share one budget, one risk check and one paper broker.
@@ -24,7 +24,7 @@ Project-local instead of global: copy the same folders into your repo's `.claude
 Restart Claude Code and the commands show up as `/trader-scanner`, `/trader-budget` and so on.
 The tools need Python 3.8 or newer and nothing to pip install.
 
-## The sixteen
+## The seventeen
 
 Day trading (intraday, MIS):
 
@@ -50,6 +50,7 @@ Research and investing (delivery, CNC):
 | `/trader-screener` | Stock Screener | Screens companies against your own rules (growth, margins, P/E, sector) and ranks what passes. |
 | `/trader-rebalance` | Rebalancer | Brings the portfolio back to its target weights in whole shares, only past your drift band, with delivery charges counted. |
 | `/trader-auto` | Paper Bot | Trades the champion strategy on paper by itself every session, re-tests a strategy grid every night without lookahead, forward-tests challengers, and proposes a switch only you can approve. |
+| `/trader-global` | Gold and BTC Bot | Paper-trades gold (COMEX futures data) and Bitcoin (Binance data) hourly with CFD-style costs, re-tests trend, momentum and mean-reversion strategies daily against buy and hold, and proposes switches only you can approve. Indian residents: XM is on the RBI's Alert List, so paper or demo only. |
 | `/trader-tax` | Tax Lots | Tracks FIFO lots, STCG and LTCG under Indian rules, the ₹1.25 lakh LTCG exemption, loss set-off and harvesting, and keeps intraday P&L separate as speculative income. |
 
 ## How to use it
@@ -185,6 +186,7 @@ trader-screener/    SKILL.md, screen.py, rules.example.json
 trader-rebalance/   SKILL.md, rebalance.py
 trader-tax/         SKILL.md, lots.py, portfolio.example.json
 trader-auto/        SKILL.md, auto.py, engine.py, review-prompt.md
+trader-global/      SKILL.md, gbot.py, gengine.py
 tests/              unittest suite + offline fixtures
 ```
 

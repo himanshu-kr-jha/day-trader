@@ -8,10 +8,10 @@ from _load import ROOT
 # the NSE pack: the day-trading skills plus the investing skills, fifteen folders
 SKILLS = ["trader-scanner", "trader-news", "trader-entry", "trader-exit", "trader-timemachine",
           "trader-risk", "trader-budget", "trader-broker", "trader-alerts", "trader-analyst",
-          "trader-insider", "trader-copycat", "trader-screener", "trader-tax", "trader-rebalance", "trader-auto"]
-ABOUT = ("16 Claude skills for NSE stocks: day trade with a scanner, entry timer, exit planner and a time "
-         "machine that replays every outcome, invest by copying a mutual fund, screening and rebalancing, run a "
-         "self-improving paper bot, and never place an order without your yes.")
+          "trader-insider", "trader-copycat", "trader-screener", "trader-tax", "trader-rebalance", "trader-auto", "trader-global"]
+ABOUT = ("17 Claude skills for NSE stocks, gold and Bitcoin: day trade with a scanner, entry timer, exit "
+         "planner and a time machine that replays every outcome, invest by copying a mutual fund, screening and "
+         "rebalancing, run self-improving paper bots, and never place an order without your yes.")
 # skills on the way to an order carry the safety block
 ORDER_PATH = ["trader-scanner", "trader-entry", "trader-exit", "trader-timemachine", "trader-budget",
               "trader-insider", "trader-risk", "trader-broker", "trader-alerts", "trader-copycat",
@@ -34,7 +34,7 @@ def every_text_file():
 
 
 class Repo(unittest.TestCase):
-    def test_sixteen_skill_folders_at_the_root(self):
+    def test_seventeen_skill_folders_at_the_root(self):
         found = sorted(d for d in os.listdir(ROOT)
                        if os.path.isfile(os.path.join(ROOT, d, "SKILL.md")))
         self.assertEqual(found, sorted(SKILLS))
