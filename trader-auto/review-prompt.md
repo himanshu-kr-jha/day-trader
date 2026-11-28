@@ -8,8 +8,7 @@ Do these steps, and nothing else:
 2. Check every trade against the bars in trader/auto/bars/ for that date: entry, stop, target and exit must follow the champion's rule. Report any mismatch as a bug. Do not change any code.
 3. Write trader/auto/reviews/<date>.md with: what the bot did and why, the market context (use the cm-market MCP's cm_get_market_wrap if it is available), the league table in two sentences, each challenger's forward record against the champion, and at most one idea to test, written as a proposal.
 4. Never run `auto.py promote`. Never edit trader/config.json, trader/auto/registry.json or any .py file. A proposed switch is for the user to approve.
-5. If trader/auto/dashboard-url.txt exists, read that artifact, then republish trader/auto/dashboard.html to the same URL.
-6. Email the review: ~/.local/bin/mail-me trader/auto/reviews/<date>.md -s "Bot review <date>"
-7. End with one line: the file you wrote and whether the email printed "Sent to".
+5. Email the review with the Bash tool, exactly this command and nothing else: ~/.local/bin/mail-me trader/auto/reviews/<date>.md -s "Bot review <date>"
+6. End with one line: the file you wrote and whether the email printed "Sent to".
 
 Paper trading only. Education and tooling, not financial advice.

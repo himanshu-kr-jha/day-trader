@@ -63,7 +63,8 @@ The grid is small on purpose: trying thousands of variants finds a lucky one, no
 3. Write `trader/auto/reviews/DATE.md`: what happened, why, the league table in two sentences, the challengers' forward records, and at most one idea to test.
    An idea means a new strategy family or a parameter range to add to the grid, written as a proposal, never applied to the live bot.
 4. Use the cm-market MCP's `cm_get_market_wrap` for the day's context and nse-bhavcopy's `get_corporate_actions` for any traded stock with a gap.
-5. Update the dashboard artifact if `trader/auto/dashboard-url.txt` names one (read it first, then republish `trader/auto/dashboard.html` to that URL).
+5. In an interactive session, when the user asks to update the dashboard: read the artifact named in `trader/auto/dashboard-url.txt`, then republish `trader/auto/dashboard.html` to that URL.
+   The unattended 16:45 review has no Artifact tool; the nightly email carries `dashboard.html` as an attachment instead.
 6. Email the review with `~/.local/bin/mail-me trader/auto/reviews/DATE.md -s "Bot review DATE"`.
 
 ## Later markets

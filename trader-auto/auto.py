@@ -630,8 +630,9 @@ def mail(rep_date):
         body = fh.read()
     for attempt in range(3):   # a laptop's network can blink; try three times, a minute apart
         try:
-            r = subprocess.run([exe, "-s", "Paper bot %s" % rep_date, "-b", body], capture_output=True, text=True,
-                               timeout=150)
+            files = [path("dashboard.html")] if os.path.exists(path("dashboard.html")) else []
+            r = subprocess.run([exe] + files + ["-s", "Paper bot %s" % rep_date, "-b", body], capture_output=True,
+                               text=True, timeout=150)
             out = (r.stdout + r.stderr).strip()
         except subprocess.TimeoutExpired:
             out = "timed out"
@@ -699,9 +700,9 @@ def cmd_promote(a):
     return 0
 
 
-# What the unattended review may use: read files, write its review, publish the dashboard, two read-only
+# What the unattended review may use: read files, write its review, two read-only
 # market tools and the mail command. No shell beyond mail-me, so it cannot promote or edit code.
-REVIEW_TOOLS = ("Read,Glob,Grep,Write,Artifact,mcp__claude_ai_cm-market__cm_get_market_wrap,"
+REVIEW_TOOLS = ("Read,Glob,Grep,Write,Edit,mcp__claude_ai_cm-market__cm_get_market_wrap,"
                 "mcp__claude_ai_nse-bhavcopy__get_corporate_actions,\"Bash(%(mail)s:*)\"")
 
 UNIT = """[Unit]
@@ -732,7 +733,14 @@ def cmd_install_timers(a):
     me = os.path.abspath(__file__)
     py = sys.executable
     claude = shutil.which("claude") or "claude"
-    review = os.path.join(os.path.dirname(me), "review-prompt.md")
+    # the timer reads a copy of the review prompt with this machine's absolute paths, so the mail
+    # command matches its permission rule exactly
+    os.makedirs(path(), exist_ok=True)
+    with open(os.path.join(os.path.dirname(me), "review-prompt.md"), encoding="utf-8") as fh:
+        prompt = fh.read().replace("~/.local/bin/mail-me", os.path.expanduser("~/.local/bin/mail-me"))
+    review = os.path.abspath(path("review-prompt.md"))
+    with open(review, "w", encoding="utf-8") as fh:
+        fh.write(prompt)
     jobs = [
         ("trader-auto-day", "trader-auto: paper trading session", "09:05", "true",
          "%s %s run-day" % (py, me), "7h"),
