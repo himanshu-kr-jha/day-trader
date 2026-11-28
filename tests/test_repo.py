@@ -40,9 +40,11 @@ class Repo(unittest.TestCase):
         self.assertEqual(found, sorted(SKILLS))
 
     def test_root_matches_the_reel(self):
-        # trader/ is the user's own working state and .serena/ an editor cache: neither ships
-        root = sorted(d for d in os.listdir(ROOT)
-                      if not d.startswith(".git") and d not in ("trader", ".serena", "__pycache__"))
+        # anything git ignores (the user's trader/ state, editor and browser caches) never ships
+        ignored = {"__pycache__"}
+        with open(os.path.join(ROOT, ".gitignore")) as fh:
+            ignored |= {l.strip().rstrip("/") for l in fh if l.strip() and not l.startswith("#")}
+        root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git") and d not in ignored)
         self.assertEqual(root, sorted([".claude-plugin", "LICENSE", "README.md", "tests"] + SKILLS))
 
     def test_frontmatter_name_and_description(self):
