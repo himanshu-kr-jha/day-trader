@@ -1,5 +1,6 @@
 name: probe data sources
-on: workflow_dispatch
+on:
+  workflow_dispatch:
 jobs:
   probe:
     runs-on: ubuntu-latest
