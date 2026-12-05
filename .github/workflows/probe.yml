@@ -1,0 +1,22 @@
+name: probe data sources
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: reach every data source the bots use
+        run: |
+          UA="day-trader-skill/2.0"
+          for u in \
+            "https://query2.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=1d&interval=5m" \
+            "https://query2.finance.yahoo.com/v8/finance/chart/%5ENSEI?range=1d&interval=5m" \
+            "https://query2.finance.yahoo.com/v8/finance/chart/GC%3DF?range=1d&interval=1h" \
+            "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=2" \
+            "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml" \
+            "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv" \
+            "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv" \
+            "https://news.google.com/rss/search?q=Sensex+Nifty+when:1d&hl=en-IN&gl=IN&ceid=IN:en" \
+            "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RELIANCE.NS&region=IN&lang=en-IN" ; do
+            code=$(curl -s -4 -o /tmp/b -w "%{http_code} %{time_total}s %{size_download}B" -A "$UA" --max-time 30 "$u")
+            echo "$code  $u"
+          done
