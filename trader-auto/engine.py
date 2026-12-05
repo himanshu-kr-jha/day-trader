@@ -302,6 +302,8 @@ def run_day(strategy, day, account, cfg, committed=None, barrier=0, turnover=Non
     before it are 'missed'. Returns {"trades": [...], "open": position or None, "missed": n,
     "account": end account}."""
     D_all = day["bars"]
+    if turnover is None:
+        turnover = day.get("turnover")            # ties on one bar go to the most traded stock, live and in the lab
     cands = sorted(strategy.triggers(day), key=lambda c: (c["k"], -(turnover or {}).get(c["sym"], 0), c["sym"]))
     committed = list(committed or [])
     per, daily = risk_limits(cfg, account)

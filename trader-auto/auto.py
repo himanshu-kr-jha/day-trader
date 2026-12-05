@@ -724,7 +724,7 @@ def cmd_promote(a):
 # What the unattended review may use: read files, write its review, two read-only
 # market tools and the mail command. No shell beyond mail-me, so it cannot promote or edit code.
 REVIEW_TOOLS = ("Read,Glob,Grep,Write,Edit,mcp__claude_ai_cm-market__cm_get_market_wrap,"
-                "mcp__claude_ai_nse-bhavcopy__get_corporate_actions,\"Bash(%(mail)s:*)\"")
+                "mcp__claude_ai_nse-bhavcopy__get_corporate_actions,\"Bash(%(mail)s:*)\",\"Bash(%(bars)s:*)\"")
 
 UNIT = """[Unit]
 Description=%(desc)s
@@ -783,6 +783,30 @@ def cmd_add_challenger(a):
     return 0
 
 
+def _mtime(p):
+    try:
+        return os.stat(p).st_mtime_ns
+    except OSError:
+        return None
+
+
+def cmd_bars(a):
+    """Print one archived session's 5-minute bars for some symbols, read only (for the evening review)."""
+    if not os.path.exists(path("bars", a.date + ".json.gz")):
+        raise AutoError("no archived bars for %s" % a.date)
+    doc = load_day(a.date)
+    for sym in a.symbols:
+        D = doc["bars"].get(sym.upper())
+        if D is None:
+            print("%s: not in the archive for %s" % (sym.upper(), a.date))
+            continue
+        print("%s %s (5-minute bars, IST; time is the bar's start)" % (sym.upper(), a.date))
+        print("time   open      high      low       close     volume")
+        for k, b in enumerate(D):
+            print("%-6s %-9s %-9s %-9s %-9s %s" % (E.clock_of(k), b[0], b[1], b[2], b[3], b[4]))
+    return 0
+
+
 def cmd_review(a):
     """Claude's evening review, headless, with a narrow tool list. The prompt is rendered with this
     machine's absolute mail-me path so the Bash permission rule matches it exactly."""
@@ -793,18 +817,20 @@ def cmd_review(a):
     mailer = os.path.expanduser("~/.local/bin/mail-me")
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "review-prompt.md"), encoding="utf-8") as fh:
         prompt = fh.read().replace("~/.local/bin/mail-me", mailer)
+    bars = "python3 %s bars" % os.path.abspath(__file__)
+    prompt = prompt.replace("python3 trader-auto/auto.py bars", bars)
     os.makedirs(path("logs"), exist_ok=True)
-    r = subprocess.run([claude, "-p", prompt, "--allowedTools", REVIEW_TOOLS.replace('"', "") % {"mail": mailer}],
+    reports = sorted(f for f in os.listdir(path("reports")) if f.endswith(".md")) if os.path.isdir(path("reports")) else []
+    want = path("reviews", reports[-1]) if reports else None
+    before = _mtime(want) if want else None
+    r = subprocess.run([claude, "-p", prompt, "--allowedTools", REVIEW_TOOLS.replace('"', "") % {"mail": mailer, "bars": bars}],
                        capture_output=True, text=True, timeout=1800)
     with open(path("logs", "review.log"), "a", encoding="utf-8") as fh:
         fh.write("\n==== %s\n%s\n%s\n" % (now_ist().isoformat(timespec="seconds"), r.stdout, r.stderr))
     tail = "\n".join((r.stdout.strip() + "\n" + r.stderr.strip()).strip().splitlines()[-40:])
     print(tail)                                   # the review is public in the repo anyway; this shows why it ended
-    reports = sorted(f for f in os.listdir(path("auto", "reports")) if f.endswith(".md")) \
-        if os.path.isdir(path("auto", "reports")) else []
-    want = path("auto", "reviews", reports[-1]) if reports else None
-    if r.returncode == 0 and want and not os.path.exists(want):
-        log("review finished but wrote no %s" % os.path.relpath(want))
+    if r.returncode == 0 and want and _mtime(want) == before:
+        log("review finished but did not write %s" % want)
         return 1
     log("review finished (exit %d)" % r.returncode)
     return 0 if r.returncode == 0 else 1
@@ -864,6 +890,9 @@ def main(argv=None):
     p.add_argument("id")
     p.add_argument("--why", default="added by hand")
     sub.add_parser("review", help="run Claude's evening review (headless) and log it")
+    p = sub.add_parser("bars", help="print an archived session's 5-minute bars for some symbols (read only)")
+    p.add_argument("date")
+    p.add_argument("symbols", nargs="+")
     p = sub.add_parser("install-timers", help="write systemd user timers for run-day, nightly and the review")
     p.add_argument("--enable", action="store_true")
     a = ap.parse_args(argv)
@@ -880,6 +909,8 @@ def main(argv=None):
             return cmd_mood(a)
         if a.cmd == "add-challenger":
             return cmd_add_challenger(a)
+        if a.cmd == "bars":
+            return cmd_bars(a)
         if a.cmd == "review":
             return cmd_review(a)
         if a.cmd == "nightly":

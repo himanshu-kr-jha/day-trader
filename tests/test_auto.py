@@ -106,6 +106,21 @@ class Engine(unittest.TestCase):
             self.assertEqual([(t["sym"], t["k"], t["outcome"], t["net"]) for t in r["trades"]],
                              [(t["sym"], t["k"], t["outcome"], t["net"]) for t in full["trades"]], date)
 
+    def test_the_lab_breaks_ties_by_turnover_as_the_live_bot_does(self):
+        """Two stocks breaking out on the same bar: the live bot takes the one with the larger daily
+        turnover, and the lab (run_days, which is not handed the turnover) must take the same one.
+        On 2026-12-04 the lab took AEGISLOG over TDPOWERSYS by name alone."""
+        champ = E.ORB(min_breadth=0.0, entry_by="10:15")
+        date = next(d for d in ("2026-11-27", "2026-11-26", "2026-11-12")
+                    if any(c["sym"] == "RELIANCE" for c in champ.triggers(day(d))))
+        bars = {"AAA": list(DATA["RELIANCE"][date]), "ZZZ": list(DATA["RELIANCE"][date])}
+        d = {"date": date, "bars": bars, "breadth": E.breadth_of(bars), "prev_close": {},
+             "turnover": {"AAA": 30.0, "ZZZ": 900.0}}
+        live = E.run_day(champ, d, 5000.0, CFG, turnover=d["turnover"])
+        lab = E.run_days(champ, [d], 5000.0, CFG)
+        self.assertEqual(live["trades"][0]["sym"], "ZZZ")
+        self.assertEqual([t["sym"] for t in lab["trades"]], [t["sym"] for t in live["trades"]])
+
     def test_a_late_start_misses_earlier_signals(self):
         champ = E.ORB(min_breadth=0.0, entry_by="10:15")
         r = E.run_day(champ, day("2026-11-27"), 5000.0, CFG, barrier=8)
@@ -170,6 +185,49 @@ class Cli(unittest.TestCase):
         code = A.run_live(once=True, now_fn=lambda: datetime.datetime(2026, 11, 24, 10, 0, tzinfo=A.IST))
         self.assertEqual(code, 0)
         self.assertFalse(os.path.exists(A.ledger_path("2026-11-24")))
+
+    def test_bars_prints_an_archived_session_read_only(self):
+        A.store({"RELIANCE": DATA["RELIANCE"]})
+        code, out, _ = self.run_cli(["bars", "2026-11-27", "reliance", "NOPE"])
+        self.assertEqual(code, 0)
+        self.assertIn("RELIANCE 2026-11-27", out)
+        self.assertIn("\n9:15 ", out)
+        self.assertIn("\n15:10 ", out)
+        self.assertIn("NOPE: not in the archive", out)
+        code, _, err = self.run_cli(["bars", "2026-01-01", "RELIANCE"])
+        self.assertEqual(code, 1)
+        self.assertIn("no archived bars", err)
+
+    def fake_claude(self, script):
+        bin_dir = os.path.join(self.d, "bin")
+        os.makedirs(bin_dir, exist_ok=True)
+        with open(os.path.join(bin_dir, "claude"), "w") as fh:
+            fh.write("#!/bin/sh\n" + script)
+        os.chmod(os.path.join(bin_dir, "claude"), 0o755)
+        old = os.environ["PATH"]
+        os.environ["PATH"] = bin_dir + os.pathsep + old
+        self.addCleanup(os.environ.__setitem__, "PATH", old)
+        os.makedirs("trader/auto/reports", exist_ok=True)
+        with open("trader/auto/reports/2026-12-04.md", "w") as fh:
+            fh.write("report")
+
+    def test_a_review_that_writes_nothing_fails_loudly(self):
+        self.fake_claude("echo 'I could not do it'\n")
+        os.makedirs("trader/auto/reviews")
+        with open("trader/auto/reviews/2026-12-04.md", "w") as fh:
+            fh.write("an older review")                # an old file does not count as today's review
+        code, out, _ = self.run_cli(["review"])
+        self.assertEqual(code, 1)
+        self.assertIn("I could not do it", out)
+
+    def test_a_review_that_writes_its_file_passes_and_may_read_bars(self):
+        self.fake_claude('for a; do last="$a"; done\n'
+                         'case "$last" in *"auto.py bars:*"*) ;; *) echo "no bars rule"; exit 3 ;; esac\n'
+                         'mkdir -p trader/auto/reviews && echo review > trader/auto/reviews/2026-12-04.md\n'
+                         'echo done\n')
+        code, out, _ = self.run_cli(["review"])
+        self.assertEqual(code, 0, out)
+        self.assertTrue(os.path.exists("trader/auto/reviews/2026-12-04.md"))
 
 
 class NoBrokerCode(unittest.TestCase):

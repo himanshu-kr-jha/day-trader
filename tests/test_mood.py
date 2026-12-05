@@ -192,7 +192,8 @@ class Cli(unittest.TestCase):
         finally:
             A.live_day_inputs = real
         self.assertEqual(len(calls), 1)
-        led = json.load(open(A.ledger_path("2026-11-27")))
+        with open(A.ledger_path("2026-11-27"), encoding="utf-8") as fh:
+            led = json.load(fh)
         self.assertEqual(led["trades"][0]["sym"], "SBIN")
         self.assertIn("paused until the next run", out.getvalue())
 
