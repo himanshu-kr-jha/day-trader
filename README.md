@@ -87,6 +87,25 @@ Parag Parikh Flexi Cap Fund, portfolio as on 31 October 2026 (the fund house's o
 Only the 33 NSE stocks can be copied; the top 10 are 50.49 % of the fund.
 Since September it bought Netflix, sold out of Meta and trimmed Microsoft, none of which you can copy on NSE.
 
+## The paper bots in the cloud
+
+Two of the skills are bots that trade paper accounts by themselves: trader-auto (NSE) and trader-global (gold and Bitcoin).
+They run on GitHub Actions, so a laptop does not need to be on:
+
+| Workflow | When (IST) | What |
+| --- | --- | --- |
+| `nse-session.yml` | Mon to Fri, 08:10 to 12:05 and 12:07 to the close | the NSE paper session, market-mood reads, state saved every 5 minutes |
+| `nse-nightly.yml` | Mon to Fri, 16:15 | archive, strategy lab, report email, Claude's evening review |
+| `global-step.yml` | every 15 minutes | the gold and Bitcoin paper step |
+| `global-daily.yml` | daily, 07:15 | the gold and Bitcoin lab and report email |
+
+Each bot's state lives on its own branch (`state-nse`, `state-global`), never on the code branch.
+To run them in a fork, add three repository secrets: `MAIL_TO` and `MAIL_APP_PASSWORD` (a Gmail app password; the cloud mailer only ever writes to that one address and never prints it) and `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, for the mood reads and the review).
+Then create the two state branches from a seeded `trader/` folder.
+`ci/laptop-sync.sh pull` keeps a laptop's `trader/` in step with the cloud for the live view.
+
+Both bots trade paper only: there is no broker or exchange order code anywhere in this repository.
+
 ## The NSE MCP servers
 
 The Python tools cannot call MCP servers, but Claude can, and the skills tell Claude when to:

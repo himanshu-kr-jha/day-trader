@@ -64,6 +64,12 @@ class Filter(unittest.TestCase):
             self.assertEqual(E.from_id(sid).id, sid)
         self.assertIn("market mood -1 or better", E.from_id(FILTERED.replace("min_mood=0", "min_mood=-1")).describe())
 
+    def test_unknown_families_and_parameters_are_refused(self):
+        for bad in ("orb:bogus=1", "nope:x=1", FILTERED + " " + FILTERED):
+            with self.assertRaises((ValueError, KeyError)):
+                E.from_id(bad)
+        self.assertIn("market mood 0 or better", E.from_id(FILTERED).describe())
+
     def test_never_in_the_lab_grid(self):
         self.assertFalse(any(s.family == "morb" for s in E.grid()))
 

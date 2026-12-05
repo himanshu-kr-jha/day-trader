@@ -769,7 +769,10 @@ def cmd_mood(a):
 
 
 def cmd_add_challenger(a):
-    E.from_id(a.id)                       # refuse an id the engine cannot build
+    try:
+        E.from_id(a.id)                   # refuse an id the engine cannot build
+    except (ValueError, KeyError) as e:
+        raise AutoError("not a strategy id: %s" % e)
     reg = registry()
     if a.id == reg["champion"]:
         raise AutoError("that is the champion")

@@ -190,7 +190,8 @@ class MoodORB(ORB):
     defaults = dict(ORB.defaults, min_mood=0)
 
     def describe(self):
-        return ORB.describe(self) + ", market mood %+d or better" % self.params["min_mood"]
+        m = self.params["min_mood"]
+        return ORB.describe(self) + ", market mood %s or better" % ("%+d" % m if m else "0")
 
     def triggers(self, day):
         moods = day.get("mood") or []
@@ -233,6 +234,17 @@ def from_id(sid):
                 params[k] = float(v)
             except ValueError:
                 params[k] = v
+    if fam not in FAMILIES:
+        raise ValueError("unknown strategy family %r" % fam)
+    if any(c.isspace() for c in sid) or len(params) != len([kv for kv in rest.split(",") if kv]):
+        raise ValueError("not one strategy id: %r" % sid)
+    defaults = FAMILIES[fam].defaults
+    unknown = sorted(set(params) - set(defaults))
+    if unknown:
+        raise ValueError("unknown parameter(s) for %s: %s" % (fam, ", ".join(unknown)))
+    for k, v in params.items():
+        if isinstance(defaults[k], (int, float)) and not isinstance(v, (int, float)):
+            raise ValueError("%s=%r should be a number" % (k, v))
     return FAMILIES[fam](**params)
 
 

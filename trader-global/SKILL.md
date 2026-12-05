@@ -17,7 +17,9 @@ description: >-
 # trader-global: gold and Bitcoin on paper
 
 A plain Python bot, no AI in the loop while it trades.
-It runs every hour from a systemd timer, because gold trades almost around the clock on weekdays and Bitcoin never stops.
+It steps every 15 minutes on GitHub Actions (`global-step.yml`, and `global-daily.yml` at 07:15 IST), because gold trades almost around the clock on weekdays and Bitcoin never stops.
+Its state is on the `state-global` branch and its price bars in the Actions cache; the laptop keeps a copy through `ci/laptop-sync.sh pull` (see trader-auto's "Where it runs").
+`install-timers` is the laptop alternative: use one or the other, never both.
 Everything here is paper; there is no broker code.
 
 ## Indian residents: read this first
