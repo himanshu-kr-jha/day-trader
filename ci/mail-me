@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""mail-me for the cloud runner: the same command line as the laptop's mail-me
+(FILE... [-s SUBJECT] [-b BODY]), sending through Gmail to the one address in MAIL_TO.
+
+The address and the app password come from GitHub Secrets (MAIL_TO, MAIL_APP_PASSWORD) and are never
+printed: this repository is public, and so are its workflow logs.
+"""
+import argparse
+import mimetypes
+import os
+import smtplib
+import ssl
+import sys
+from email.message import EmailMessage
+
+LIMIT = 25 * 1024 * 1024
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="mail files or a note to the repository owner (cloud runner)")
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("-s", "--subject", default="")
+    ap.add_argument("-b", "--body", default="")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    to, pw = os.environ.get("MAIL_TO", "").strip(), os.environ.get("MAIL_APP_PASSWORD", "").replace(" ", "")
+    if not to or not pw:
+        print("Not set up yet: add the MAIL_TO and MAIL_APP_PASSWORD repository secrets.")
+        return 1
+    msg = EmailMessage()
+    msg["From"] = msg["To"] = to
+    msg["Subject"] = a.subject or (", ".join(os.path.basename(f) for f in a.files) or "note")
+    msg.set_content(a.body or "Attached.")
+    size = 0
+    for f in a.files:
+        with open(f, "rb") as fh:
+            data = fh.read()
+        size += len(data)
+        ctype = mimetypes.guess_type(f)[0] or "application/octet-stream"
+        main_t, sub_t = ctype.split("/", 1)
+        msg.add_attachment(data, maintype=main_t, subtype=sub_t, filename=os.path.basename(f))
+    if size * 4 // 3 > LIMIT:
+        print("Too large for Gmail (%.1f MB)." % (size / 1e6))
+        return 1
+    if a.dry_run:
+        print("Dry run: %.2f MB, nothing sent." % (size / 1e6))
+        return 0
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=60) as s:
+        s.login(to, pw)
+        s.send_message(msg)
+    print("Sent to the owner's inbox: %s (%.2f MB)" % (msg["Subject"], size / 1e6))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

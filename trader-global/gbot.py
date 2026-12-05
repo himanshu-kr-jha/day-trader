@@ -24,7 +24,6 @@ import datetime
 import fcntl
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -216,6 +215,7 @@ TIMEFRAMES = (60, 15)
 
 
 def update(asset, first=False, tf=60):
+    first = first or len(bars(asset, tf)) < 100      # a fresh machine (or a lost cache) refetches the history
     if asset == "BTC":
         have = bars("BTC", tf)
         since = (have[-1][0] + tf * 60) if have and not first else now_utc() - 730 * 86400

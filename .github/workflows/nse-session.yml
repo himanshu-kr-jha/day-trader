@@ -1,0 +1,36 @@
+name: NSE session (paper)
+# Two halves, because a runner job lasts at most 6 hours. Times are UTC: 02:40 = 08:10 IST, 06:37 = 12:07 IST.
+# GitHub may start a scheduled run late; the morning half starts early enough for the 09:30 entries.
+on:
+  schedule:
+    - cron: "40 2 * * 1-5"
+    - cron: "37 6 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      until:
+        description: "Stop at this IST time (HH:MM). Empty: 12:05 if started before 11:00, else the close."
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: state-nse
+  cancel-in-progress: false
+jobs:
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+      MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/bot-setup
+        with:
+          claude: "true"
+      - run: ci/state.sh pull state-nse trader
+      - name: trade on paper, read the mood, save every 5 minutes
+        run: ci/nse-session.sh "${{ inputs.until }}"
+      - name: save the state
+        if: always()
+        run: ci/state.sh push state-nse trader "nse session $(TZ=Asia/Kolkata date '+%F %H:%M')"

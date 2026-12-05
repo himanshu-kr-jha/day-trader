@@ -1,0 +1,19 @@
+name: bot setup
+description: Install the cloud mail-me and, when asked, Claude Code for the mood reads and the review.
+inputs:
+  claude:
+    description: install Claude Code
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        mkdir -p ~/.local/bin
+        install -m 755 ci/mail-me ~/.local/bin/mail-me
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+    - if: inputs.claude == 'true'
+      shell: bash
+      run: |
+        npm install --global --silent @anthropic-ai/claude-code > /dev/null
+        claude --version

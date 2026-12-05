@@ -38,6 +38,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as E  # noqa: E402
+import mood as M  # noqa: E402
 
 tm, size = E.tm, E.size
 scan = E._load("trader-scanner", "scan")
@@ -224,7 +225,8 @@ def day_inputs(days_docs, i, account, cfg):
                 focus.append(s)
     breadth = E.breadth_of({s: today["bars"][s] for s in pool})
     return {"date": today["date"], "bars": {s: today["bars"][s] for s in focus}, "breadth": breadth,
-            "prev_close": prev_close, "turnover": turnover, "pool": pool, "focus": focus}
+            "prev_close": prev_close, "turnover": turnover, "pool": pool, "focus": focus,
+            "mood": M.load(today["date"])}
 
 
 def all_inputs(dates, account, cfg):
@@ -288,7 +290,9 @@ def ledger_path(date):
     return path("ledger", date + ".json")
 
 
-def run_live(once=False, now_fn=now_ist, sleep=time.sleep):
+def run_live(once=False, now_fn=now_ist, sleep=time.sleep, until=None):
+    """until: an IST time (datetime.time) to stop at, so a session can be split across two jobs
+    (a cloud runner has a 6-hour limit); the next run picks the ledger up where this one left it."""
     cfg = config()
     reg = registry()
     strat = E.from_id(reg["champion"])
@@ -307,7 +311,7 @@ def run_live(once=False, now_fn=now_ist, sleep=time.sleep):
     log("paper bot up: %s, account ₹%.2f" % (strat.describe(), acct["cash"]))
     while True:
         now = now_fn()
-        if now.time() >= datetime.time(15, 20):
+        if now.time() >= datetime.time(15, 20) or (until and now.time() >= until):
             break
         if now.time() < datetime.time(9, 20):
             if once:
@@ -339,7 +343,8 @@ def run_live(once=False, now_fn=now_ist, sleep=time.sleep):
         nxt = nxt.replace(minute=(nxt.minute // 5) * 5)
         sleep(max(5, (nxt - now_fn()).total_seconds()))
     write_json(ledger_path(day.isoformat()), led)
-    log("paper bot down for the day: %d trades" % len(led["trades"]))
+    log("paper bot %s: %d trades" % ("paused until the next run" if until and now_fn().time() < datetime.time(15, 20)
+                                     else "down for the day", len(led["trades"])))
     return 0
 
 
@@ -433,7 +438,7 @@ def nightly(today=None, fetch=True):
            "since": reg["since"]}, "today": led, "league": league,
            "challengers": [{"id": sid, "name": E.from_id(sid).describe(), "added": reg["challengers"][sid]["added"],
                             "forward": fwd[sid], "champion_same_days": champ_fwd[sid]} for sid in reg["challengers"]],
-           "proposal": proposal, "next_session": nxt}
+           "proposal": proposal, "next_session": nxt, "mood": M.load(today)}
     write_json(path("reports", today + ".json"), rep)
     md = report_text(rep)
     os.makedirs(path("reports"), exist_ok=True)
@@ -595,6 +600,12 @@ def report_text(rep):
         else:
             L.append("  %s: bought %d at %s (%s), still open at the end of the log" % (x["sym"], x["qty"], inr(x["entry"]),
                                                                                       x["time"]))
+    moods = rep.get("mood") or []
+    if moods:
+        L.append("")
+        L.append("Market mood (written during the day; the sentiment challengers read it):")
+        for m in moods:
+            L.append("  " + M.describe(m))
     lg = rep["league"]
     L.append("")
     L.append("Strategy league (tested on %s to %s, scored on %s to %s):" % (lg["sessions"][0], lg["sessions"][-1],
@@ -728,12 +739,64 @@ TIMER = """[Unit]
 Description=%(desc)s
 
 [Timer]
-OnCalendar=Mon..Fri %(at)s Asia/Kolkata
+%(calendar)s
 Persistent=%(persistent)s
 
 [Install]
 WantedBy=timers.target
 """
+
+
+def focus_now(cfg=None):
+    """Today's focus list, built from the archive as the live bot builds it."""
+    cfg = cfg or config()
+    dates = archive_days()
+    if len(dates) < 10:
+        return []
+    docs = [load_day(d) for d in dates[-20:]]
+    today = {"date": now_ist().date().isoformat(), "bars": {s: [] for s in docs[-1]["bars"]}}
+    base = day_inputs(docs + [today], len(docs), account()["cash"], cfg)
+    return base["focus"] if base else []
+
+
+def cmd_mood(a):
+    if closed_reason(now_ist().date()):
+        log("NSE is closed today (%s): no mood read" % closed_reason(now_ist().date()))
+        return 0
+    entry = M.record(focus_now(), use_claude=not a.no_claude)
+    log(M.describe(entry))
+    return 0
+
+
+def cmd_add_challenger(a):
+    E.from_id(a.id)                       # refuse an id the engine cannot build
+    reg = registry()
+    if a.id == reg["champion"]:
+        raise AutoError("that is the champion")
+    since = next_session(now_ist().date().isoformat())
+    reg["challengers"].setdefault(a.id, {"added": since, "why": a.why})
+    write_json(path("registry.json"), reg)
+    print("challenger from %s: %s" % (reg["challengers"][a.id]["added"], E.from_id(a.id).describe()))
+    return 0
+
+
+def cmd_review(a):
+    """Claude's evening review, headless, with a narrow tool list. The prompt is rendered with this
+    machine's absolute mail-me path so the Bash permission rule matches it exactly."""
+    claude = shutil.which("claude")
+    if not claude:
+        log("claude is not installed: no review")
+        return 1
+    mailer = os.path.expanduser("~/.local/bin/mail-me")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "review-prompt.md"), encoding="utf-8") as fh:
+        prompt = fh.read().replace("~/.local/bin/mail-me", mailer)
+    os.makedirs(path("logs"), exist_ok=True)
+    r = subprocess.run([claude, "-p", prompt, "--allowedTools", REVIEW_TOOLS.replace('"', "") % {"mail": mailer}],
+                       capture_output=True, text=True, timeout=1800)
+    with open(path("logs", "review.log"), "a", encoding="utf-8") as fh:
+        fh.write("\n==== %s\n%s\n%s\n" % (now_ist().isoformat(timespec="seconds"), r.stdout, r.stderr))
+    log("review finished (exit %d)" % r.returncode)
+    return 0 if r.returncode == 0 else 1
 
 
 def cmd_install_timers(a):
@@ -742,29 +805,22 @@ def cmd_install_timers(a):
     cwd = os.path.abspath(".")
     me = os.path.abspath(__file__)
     py = sys.executable
-    claude = shutil.which("claude") or "claude"
-    # the timer reads a copy of the review prompt with this machine's absolute paths, so the mail
-    # command matches its permission rule exactly
-    os.makedirs(path(), exist_ok=True)
-    with open(os.path.join(os.path.dirname(me), "review-prompt.md"), encoding="utf-8") as fh:
-        prompt = fh.read().replace("~/.local/bin/mail-me", os.path.expanduser("~/.local/bin/mail-me"))
-    review = os.path.abspath(path("review-prompt.md"))
-    with open(review, "w", encoding="utf-8") as fh:
-        fh.write(prompt)
     jobs = [
         ("trader-auto-day", "trader-auto: paper trading session", "09:05", "true",
          "%s %s run-day" % (py, me), "7h"),
         ("trader-auto-nightly", "trader-auto: archive, lab and report", "16:15", "true",
          "%s %s nightly --mail" % (py, me), "1h"),
         ("trader-auto-review", "trader-auto: Claude's evening review", "16:45", "true",
-         "/bin/sh -c '%s -p \"$(cat %s)\" --allowedTools %s >> %s/trader/auto/logs/review.log 2>&1'"
-         % (claude, review, REVIEW_TOOLS % {"mail": os.path.expanduser("~/.local/bin/mail-me")}, cwd), "1h"),
+         "%s %s review" % (py, me), "1h"),
+        ("trader-auto-mood", "trader-auto: market mood", "08:50 09:25 10:30 11:30 12:30 13:30 14:30", "false",
+         "%s %s mood" % (py, me), "15min"),
     ]
     for name, desc, at, persistent, cmd, timeout in jobs:
         with open(os.path.join(d, name + ".service"), "w") as fh:
             fh.write(UNIT % {"desc": desc, "cwd": cwd, "cmd": cmd, "timeout": timeout})
         with open(os.path.join(d, name + ".timer"), "w") as fh:
-            fh.write(TIMER % {"desc": desc, "at": at, "persistent": persistent})
+            cal = "\n".join("OnCalendar=Mon..Fri %s Asia/Kolkata" % t for t in at.split())
+            fh.write(TIMER % {"desc": desc, "calendar": cal, "persistent": persistent})
         print("wrote %s.service and %s.timer (%s IST, Mon to Fri)" % (name, name, at))
     if a.enable:
         subprocess.run(["systemctl", "--user", "daemon-reload"], check=False)
@@ -781,6 +837,7 @@ def main(argv=None):
     p.add_argument("--from-dir", help="a folder of saved Yahoo v8 chart JSON files named SYMBOL.json")
     p = sub.add_parser("run-day", help="trade today's session on paper with the champion")
     p.add_argument("--once", action="store_true", help="one pass and exit (for testing)")
+    p.add_argument("--until", help="stop at this IST time (HH:MM); the next run-day carries on")
     p = sub.add_parser("nightly", help="archive today, re-test the strategies, write the report")
     p.add_argument("--no-fetch", action="store_true")
     p.add_argument("--date", help="report date (default today)")
@@ -790,6 +847,12 @@ def main(argv=None):
     p.add_argument("id")
     p.add_argument("--yes", action="store_true")
     p.add_argument("--why")
+    p = sub.add_parser("mood", help="read the market's mood now and append it to trader/auto/sentiment/")
+    p.add_argument("--no-claude", action="store_true", help="the fixed formula only")
+    p = sub.add_parser("add-challenger", help="forward-test a strategy from the next session")
+    p.add_argument("id")
+    p.add_argument("--why", default="added by hand")
+    sub.add_parser("review", help="run Claude's evening review (headless) and log it")
     p = sub.add_parser("install-timers", help="write systemd user timers for run-day, nightly and the review")
     p.add_argument("--enable", action="store_true")
     a = ap.parse_args(argv)
@@ -800,7 +863,14 @@ def main(argv=None):
         if a.cmd == "seed":
             return cmd_seed(a)
         if a.cmd == "run-day":
-            return run_live(once=a.once)
+            until = datetime.datetime.strptime(a.until, "%H:%M").time() if a.until else None
+            return run_live(once=a.once, until=until)
+        if a.cmd == "mood":
+            return cmd_mood(a)
+        if a.cmd == "add-challenger":
+            return cmd_add_challenger(a)
+        if a.cmd == "review":
+            return cmd_review(a)
         if a.cmd == "nightly":
             rep = nightly(today=a.date, fetch=not a.no_fetch)
             if a.mail:

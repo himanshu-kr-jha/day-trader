@@ -181,7 +181,40 @@ class GapGo(Strategy):
         return out
 
 
-FAMILIES = {c.family: c for c in (ORB, VWAPReclaim, GapGo)}
+class MoodORB(ORB):
+    """The ORB rule with a sentiment filter: a breakout is skipped when the latest market mood
+    written before its bar closed is below min_mood, or names the stock under "avoid".
+    Moods come from mood.py (day["mood"]); a session without any mood line trades like ORB.
+    There is no news archive, so this family is only ever forward-tested, never in the lab grid."""
+    family = "morb"
+    defaults = dict(ORB.defaults, min_mood=0)
+
+    def describe(self):
+        return ORB.describe(self) + ", market mood %+d or better" % self.params["min_mood"]
+
+    def triggers(self, day):
+        moods = day.get("mood") or []
+        out = []
+        for c in ORB.triggers(self, day):
+            m = mood_at(moods, c["k"])
+            if m is not None and (m.get("market", 0) < self.params["min_mood"] or c["sym"] in (m.get("avoid") or ())):
+                continue
+            out.append(c)
+        return out
+
+
+def mood_at(moods, k):
+    """The latest mood line written at or before the close of bar k (decisions are made at that close)."""
+    close = OPEN_MIN + 5 * (k + 1)
+    best = None
+    for m in moods:
+        h, _, mm = str(m.get("at", "99:99")).partition(":")
+        if int(h) * 60 + int(mm or 0) <= close:
+            best = m
+    return best
+
+
+FAMILIES = {c.family: c for c in (ORB, VWAPReclaim, GapGo, MoodORB)}
 
 
 def _r(x):
@@ -194,9 +227,12 @@ def from_id(sid):
     for kv in filter(None, rest.split(",")):
         k, _, v = kv.partition("=")
         try:
-            params[k] = int(v) if v.isdigit() else float(v)
+            params[k] = int(v)
         except ValueError:
-            params[k] = v
+            try:
+                params[k] = float(v)
+            except ValueError:
+                params[k] = v
     return FAMILIES[fam](**params)
 
 

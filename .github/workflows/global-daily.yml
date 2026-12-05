@@ -1,0 +1,36 @@
+name: Gold and Bitcoin daily (lab, report)
+# 01:45 UTC = 07:15 IST, every day. The price bars live in the Actions cache, the rest on the state-global branch.
+on:
+  schedule:
+    - cron: "45 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: state-global
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+      MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/bot-setup
+      - run: ci/state.sh pull state-global trader/global
+      - uses: actions/cache/restore@v4
+        with:
+          path: trader/global/bars
+          key: global-bars-${{ github.run_id }}
+          restore-keys: global-bars-
+      - run: python3 trader-global/gbot.py daily --mail
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: trader/global/bars
+          key: global-bars-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: save the state
+        if: always()
+        run: ci/state.sh push state-global trader/global "global daily $(TZ=Asia/Kolkata date '+%F %H:%M')"

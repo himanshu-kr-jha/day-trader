@@ -1,0 +1,41 @@
+name: NSE nightly (lab, report, review)
+# 10:45 UTC = 16:15 IST, after the close, Monday to Friday.
+on:
+  schedule:
+    - cron: "45 10 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: state-nse
+  cancel-in-progress: false
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+      MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/bot-setup
+        with:
+          claude: "true"
+      - run: ci/state.sh pull state-nse trader
+      - name: the gold and Bitcoin reports, read only, for the review
+        run: ci/state.sh pull state-global trader/global
+      - run: python3 trader-auto/auto.py nightly --mail
+      - name: Claude's evening review
+        run: python3 trader-auto/auto.py review || echo "the review failed; the report already went out"
+      - name: save the state
+        if: always()
+        run: ci/state.sh push state-nse trader "nse nightly $(TZ=Asia/Kolkata date '+%F')"
+      - name: keep the schedules alive (GitHub pauses them after 60 quiet days in a public repo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in nse-session.yml nse-nightly.yml global-step.yml global-daily.yml; do
+            gh workflow enable "$wf" || true
+          done

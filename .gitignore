@@ -2,3 +2,4 @@
 __pycache__/
 .serena/
 trader/
+.ruff_cache/
