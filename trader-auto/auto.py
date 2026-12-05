@@ -33,6 +33,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -71,12 +72,21 @@ def read_json(p, default=None):
 
 
 def write_json(p, doc):
-    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-    tmp = p + ".tmp"
+    d = os.path.dirname(p) or "."
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=os.path.basename(p) + ".", suffix=".tmp", dir=d)
+    os.close(fd)
     opener = gzip.open if p.endswith(".gz") else open
-    with opener(tmp, "wt", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=None if p.endswith(".gz") else 1, ensure_ascii=False)
-    os.replace(tmp, p)
+    try:
+        with opener(tmp, "wt", encoding="utf-8") as fh:
+            json.dump(doc, fh, indent=None if p.endswith(".gz") else 1, ensure_ascii=False)
+        os.replace(tmp, p)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def config():

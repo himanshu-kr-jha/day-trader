@@ -162,6 +162,40 @@ class Cli(unittest.TestCase):
         finally:
             B.update = real_update
 
+    def test_concurrent_writers_never_share_a_temp_file(self):
+        """The 15-minute step and the daily lab once wrote BTC.json at the same moment and one
+        crashed with FileNotFoundError on BTC.json.tmp."""
+        import threading
+        p = B.path("bars", "BTC.json")
+        errors, go = [], threading.Barrier(4)
+
+        def writer(n):
+            go.wait()
+            try:
+                for i in range(150):
+                    B.write_json(p, [[n, i]])
+            except Exception as e:  # noqa: BLE001
+                errors.append(e)
+
+        threads = [threading.Thread(target=writer, args=(n,)) for n in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(errors, [])
+        self.assertEqual(len(B.read_json(p)), 1)
+        self.assertEqual([f for f in os.listdir(os.path.dirname(p)) if f.endswith(".tmp")], [])
+
+    def test_state_changing_runs_take_turns(self):
+        import fcntl
+        with B.state_lock():
+            with open(B.path(".lock"), "a") as fh:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with open(B.path(".lock"), "a") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)      # free again once the run ends
+            fcntl.flock(fh, fcntl.LOCK_UN)
+
     def test_paper_only(self):
         for f in ("gbot.py", "gengine.py"):
             with open(os.path.join(ROOT, "trader-global", f), encoding="utf-8") as fh:

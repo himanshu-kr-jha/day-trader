@@ -19,12 +19,15 @@ bot never trades real money there. A demo account there, or this paper account, 
 """
 
 import argparse
+import contextlib
 import datetime
+import fcntl
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -68,11 +71,31 @@ def read_json(p, default=None):
 
 
 def write_json(p, doc):
-    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-    tmp = p + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, ensure_ascii=False)
-    os.replace(tmp, p)
+    """Atomic write through a temporary file of its own, so two writers never share one."""
+    d = os.path.dirname(p) or "."
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=os.path.basename(p) + ".", suffix=".tmp", dir=d)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, ensure_ascii=False)
+        os.replace(tmp, p)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
+
+
+@contextlib.contextmanager
+def state_lock():
+    """One state-changing run at a time: the 15-minute step and the daily lab both rewrite the
+    bars, the sleeves and the registry, and a timer catching up after sleep can start both at once."""
+    os.makedirs(STATE, exist_ok=True)
+    with open(path(".lock"), "a") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
 
 
 def config():
@@ -501,6 +524,14 @@ def main(argv=None):
     p = sub.add_parser("install-timers")
     p.add_argument("--enable", action="store_true")
     a = ap.parse_args(argv)
+    with (state_lock() if a.cmd in MUTATING else contextlib.nullcontext()):
+        return _dispatch(a, ap)
+
+
+MUTATING = ("seed", "lab", "daily", "step", "promote")
+
+
+def _dispatch(a, ap):
     cfg = config()
     try:
         if a.cmd == "seed":
