@@ -798,6 +798,14 @@ def cmd_review(a):
                        capture_output=True, text=True, timeout=1800)
     with open(path("logs", "review.log"), "a", encoding="utf-8") as fh:
         fh.write("\n==== %s\n%s\n%s\n" % (now_ist().isoformat(timespec="seconds"), r.stdout, r.stderr))
+    tail = "\n".join((r.stdout.strip() + "\n" + r.stderr.strip()).strip().splitlines()[-40:])
+    print(tail)                                   # the review is public in the repo anyway; this shows why it ended
+    reports = sorted(f for f in os.listdir(path("auto", "reports")) if f.endswith(".md")) \
+        if os.path.isdir(path("auto", "reports")) else []
+    want = path("auto", "reviews", reports[-1]) if reports else None
+    if r.returncode == 0 and want and not os.path.exists(want):
+        log("review finished but wrote no %s" % os.path.relpath(want))
+        return 1
     log("review finished (exit %d)" % r.returncode)
     return 0 if r.returncode == 0 else 1
 
