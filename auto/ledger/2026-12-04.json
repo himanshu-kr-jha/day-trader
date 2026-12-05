@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-04",
+ "strategy": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+ "started": "2026-12-04T09:05:10.400763+05:30",
+ "trades": [
+  {
+   "sym": "TDPOWERSYS",
+   "k": 3,
+   "time": "9:35",
+   "entry": 669.0,
+   "stop": 655.1,
+   "target": 696.8,
+   "qty": 7,
+   "outcome": "close",
+   "exit_k": 70,
+   "exit_time": "15:10",
+   "exit": 684.95,
+   "gross": 111.65,
+   "charges": 5.05,
+   "net": 106.6,
+   "R": 1.096
+  }
+ ],
+ "events": [
+  {
+   "at": "2026-12-04T09:35:56.578280+05:30",
+   "event": "BUY 7 TDPOWERSYS at ₹669.00 (bar 9:35), stop ₹655.10, target ₹696.80, breadth 73%"
+  },
+  {
+   "at": "2026-12-04T15:11:13.292360+05:30",
+   "event": "SELL 7 TDPOWERSYS at ₹684.95 (close, 15:10): net ₹106.60 after ₹5.05 charges; account ₹5290.98"
+  }
+ ],
+ "paper": true,
+ "restarts": [
+  "2026-12-04T09:05:10.400763+05:30"
+ ],
+ "barrier": 0,
+ "barrier_time": "9:20",
+ "missed": 0
+}

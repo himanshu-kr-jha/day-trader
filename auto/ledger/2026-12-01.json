@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-01",
+ "strategy": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+ "started": "2026-12-01T09:17:19.663144+05:30",
+ "trades": [
+  {
+   "sym": "SWIGGY",
+   "k": 4,
+   "time": "9:40",
+   "entry": 181.95,
+   "stop": 177.66,
+   "target": 190.53,
+   "qty": 22,
+   "outcome": "target",
+   "exit_k": 19,
+   "exit_time": "10:55",
+   "exit": 190.53,
+   "gross": 188.76,
+   "charges": 4.38,
+   "net": 184.38,
+   "R": 1.954
+  }
+ ],
+ "events": [
+  {
+   "at": "2026-12-01T09:40:53.856321+05:30",
+   "event": "BUY 22 SWIGGY at ₹181.95 (bar 9:40), stop ₹177.66, target ₹190.53, breadth 56%"
+  },
+  {
+   "at": "2026-12-01T10:55:53.924756+05:30",
+   "event": "SELL 22 SWIGGY at ₹190.53 (target, 10:55): net ₹184.38 after ₹4.38 charges; account ₹5184.38"
+  }
+ ],
+ "paper": true,
+ "restarts": [
+  "2026-12-01T09:17:19.663144+05:30"
+ ],
+ "barrier": 0,
+ "barrier_time": "9:20",
+ "missed": 0
+}

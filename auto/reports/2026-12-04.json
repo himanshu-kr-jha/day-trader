@@ -1,0 +1,1179 @@
+{
+ "date": "2026-12-04",
+ "paper": true,
+ "account": {
+  "start": 5000.0,
+  "cash": 5290.98,
+  "created": "2026-11-28",
+  "paper": true
+ },
+ "champion": {
+  "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+  "name": "ORB 15-min range, entry by 09:45, stop at range low, 2R, breadth > 50%",
+  "since": "2026-11-28"
+ },
+ "today": {
+  "date": "2026-12-04",
+  "strategy": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+  "started": "2026-12-04T09:05:10.400763+05:30",
+  "trades": [
+   {
+    "sym": "TDPOWERSYS",
+    "k": 3,
+    "time": "9:35",
+    "entry": 669.0,
+    "stop": 655.1,
+    "target": 696.8,
+    "qty": 7,
+    "outcome": "close",
+    "exit_k": 70,
+    "exit_time": "15:10",
+    "exit": 684.95,
+    "gross": 111.65,
+    "charges": 5.05,
+    "net": 106.6,
+    "R": 1.096
+   }
+  ],
+  "events": [
+   {
+    "at": "2026-12-04T09:35:56.578280+05:30",
+    "event": "BUY 7 TDPOWERSYS at ₹669.00 (bar 9:35), stop ₹655.10, target ₹696.80, breadth 73%"
+   },
+   {
+    "at": "2026-12-04T15:11:13.292360+05:30",
+    "event": "SELL 7 TDPOWERSYS at ₹684.95 (close, 15:10): net ₹106.60 after ₹5.05 charges; account ₹5290.98"
+   }
+  ],
+  "paper": true,
+  "restarts": [
+   "2026-12-04T09:05:10.400763+05:30"
+  ],
+  "barrier": 0,
+  "barrier_time": "9:20",
+  "missed": 0
+ },
+ "league": {
+  "sessions": [
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04"
+  ],
+  "train": [
+   "2026-09-22",
+   "2026-11-09"
+  ],
+  "test": [
+   "2026-11-11",
+   "2026-12-04"
+  ],
+  "rows": [
+   {
+    "id": "gap:entry_by=10:15,min_breadth=0.0,min_gap=1.0,target_r=2.0",
+    "name": "Gap-and-go: gap above 1%, entry by 10:15, 2R, breadth > 0%",
+    "train": {
+     "n": 34,
+     "net": -198.13,
+     "ret_pct": -3.96,
+     "avg_R": 0.07,
+     "win": 0.471
+    },
+    "test": {
+     "n": 17,
+     "net": 300.27,
+     "ret_pct": 6.01,
+     "avg_R": 0.152,
+     "win": 0.471
+    },
+    "test_dd": 0.0242,
+    "score": 0.0698
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=1.5",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 1.5R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": -1.26,
+     "ret_pct": -0.03,
+     "avg_R": 0.041,
+     "win": 0.45
+    },
+    "test": {
+     "n": 12,
+     "net": 79.21,
+     "ret_pct": 1.58,
+     "avg_R": 0.124,
+     "win": 0.417
+    },
+    "test_dd": 0.0307,
+    "score": 0.0465
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=1.5",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 1.5R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": 49.87,
+     "ret_pct": 1.0,
+     "avg_R": 0.024,
+     "win": 0.45
+    },
+    "test": {
+     "n": 13,
+     "net": 92.21,
+     "ret_pct": 1.84,
+     "avg_R": 0.082,
+     "win": 0.462
+    },
+    "test_dd": 0.0223,
+    "score": 0.0323
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_low,target_r=1.5",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 1.5R, breadth > 50%",
+    "train": {
+     "n": 24,
+     "net": -98.66,
+     "ret_pct": -1.97,
+     "avg_R": -0.017,
+     "win": 0.417
+    },
+    "test": {
+     "n": 14,
+     "net": 4.45,
+     "ret_pct": 0.09,
+     "avg_R": 0.044,
+     "win": 0.357
+    },
+    "test_dd": 0.0346,
+    "score": 0.0181
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=1.5",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 1.5R, breadth > 60%",
+    "train": {
+     "n": 15,
+     "net": 122.21,
+     "ret_pct": 2.44,
+     "avg_R": 0.072,
+     "win": 0.467
+    },
+    "test": {
+     "n": 7,
+     "net": 22.88,
+     "ret_pct": 0.46,
+     "avg_R": 0.023,
+     "win": 0.429
+    },
+    "test_dd": 0.0137,
+    "score": 0.006
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=2.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 2R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": 97.14,
+     "ret_pct": 1.94,
+     "avg_R": 0.062,
+     "win": 0.4
+    },
+    "test": {
+     "n": 13,
+     "net": 39.74,
+     "ret_pct": 0.79,
+     "avg_R": -0.006,
+     "win": 0.385
+    },
+    "test_dd": 0.0212,
+    "score": -0.0024
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=3.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 3R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": 193.78,
+     "ret_pct": 3.88,
+     "avg_R": 0.251,
+     "win": 0.4
+    },
+    "test": {
+     "n": 13,
+     "net": -23.87,
+     "ret_pct": -0.48,
+     "avg_R": -0.021,
+     "win": 0.308
+    },
+    "test_dd": 0.0243,
+    "score": -0.0083
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_low,target_r=1.5",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 1.5R, breadth > 60%",
+    "train": {
+     "n": 15,
+     "net": 168.91,
+     "ret_pct": 3.38,
+     "avg_R": 0.239,
+     "win": 0.533
+    },
+    "test": {
+     "n": 7,
+     "net": -88.5,
+     "ret_pct": -1.77,
+     "avg_R": -0.045,
+     "win": 0.286
+    },
+    "test_dd": 0.0218,
+    "score": -0.0117
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_low,target_r=1.5",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 1.5R, breadth > 60%",
+    "train": {
+     "n": 20,
+     "net": 48.48,
+     "ret_pct": 0.97,
+     "avg_R": 0.061,
+     "win": 0.45
+    },
+    "test": {
+     "n": 8,
+     "net": -90.7,
+     "ret_pct": -1.81,
+     "avg_R": -0.047,
+     "win": 0.25
+    },
+    "test_dd": 0.0223,
+    "score": -0.0134
+   },
+   {
+    "id": "vwap:entry_by=13:00,lookback=3,min_breadth=0.5,start=10:15,target_r=2.0",
+    "name": "VWAP reclaim 10:15 to 13:00, 2R, breadth > 50%",
+    "train": {
+     "n": 46,
+     "net": -0.33,
+     "ret_pct": -0.01,
+     "avg_R": -0.025,
+     "win": 0.413
+    },
+    "test": {
+     "n": 21,
+     "net": -29.31,
+     "ret_pct": -0.59,
+     "avg_R": -0.046,
+     "win": 0.429
+    },
+    "test_dd": 0.0351,
+    "score": -0.0236
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 2R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": 113.79,
+     "ret_pct": 2.28,
+     "avg_R": 0.117,
+     "win": 0.45
+    },
+    "test": {
+     "n": 12,
+     "net": -9.36,
+     "ret_pct": -0.19,
+     "avg_R": -0.095,
+     "win": 0.333
+    },
+    "test_dd": 0.0302,
+    "score": -0.0356
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=2.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 2R, breadth > 60%",
+    "train": {
+     "n": 15,
+     "net": 229.49,
+     "ret_pct": 4.59,
+     "avg_R": 0.239,
+     "win": 0.467
+    },
+    "test": {
+     "n": 7,
+     "net": -41.98,
+     "ret_pct": -0.84,
+     "avg_R": -0.193,
+     "win": 0.286
+    },
+    "test_dd": 0.0168,
+    "score": -0.05
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 2R, breadth > 50%",
+    "train": {
+     "n": 24,
+     "net": 18.46,
+     "ret_pct": 0.37,
+     "avg_R": 0.046,
+     "win": 0.417
+    },
+    "test": {
+     "n": 14,
+     "net": -86.8,
+     "ret_pct": -1.74,
+     "avg_R": -0.143,
+     "win": 0.286
+    },
+    "test_dd": 0.0365,
+    "score": -0.0589
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=3.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 3R, breadth > 50%",
+    "train": {
+     "n": 25,
+     "net": 91.32,
+     "ret_pct": 1.83,
+     "avg_R": 0.071,
+     "win": 0.36
+    },
+    "test": {
+     "n": 15,
+     "net": -138.34,
+     "ret_pct": -2.77,
+     "avg_R": -0.164,
+     "win": 0.267
+    },
+    "test_dd": 0.0349,
+    "score": -0.0703
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.0,or_bars=3,stop=or_low,target_r=2.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 2R, breadth > 0%",
+    "train": {
+     "n": 32,
+     "net": -69.09,
+     "ret_pct": -1.38,
+     "avg_R": -0.018,
+     "win": 0.438
+    },
+    "test": {
+     "n": 17,
+     "net": -65.45,
+     "ret_pct": -1.31,
+     "avg_R": -0.155,
+     "win": 0.412
+    },
+    "test_dd": 0.038,
+    "score": -0.0712
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_low,target_r=2.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 2R, breadth > 60%",
+    "train": {
+     "n": 20,
+     "net": 87.17,
+     "ret_pct": 1.74,
+     "avg_R": 0.081,
+     "win": 0.45
+    },
+    "test": {
+     "n": 8,
+     "net": -135.77,
+     "ret_pct": -2.72,
+     "avg_R": -0.297,
+     "win": 0.125
+    },
+    "test_dd": 0.0272,
+    "score": -0.0849
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=3.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 3R, breadth > 60%",
+    "train": {
+     "n": 15,
+     "net": 275.96,
+     "ret_pct": 5.52,
+     "avg_R": 0.352,
+     "win": 0.467
+    },
+    "test": {
+     "n": 7,
+     "net": -124.63,
+     "ret_pct": -2.49,
+     "avg_R": -0.33,
+     "win": 0.143
+    },
+    "test_dd": 0.0249,
+    "score": -0.0856
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_low,target_r=2.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 2R, breadth > 60%",
+    "train": {
+     "n": 15,
+     "net": 196.43,
+     "ret_pct": 3.93,
+     "avg_R": 0.266,
+     "win": 0.533
+    },
+    "test": {
+     "n": 7,
+     "net": -133.57,
+     "ret_pct": -2.67,
+     "avg_R": -0.332,
+     "win": 0.143
+    },
+    "test_dd": 0.0267,
+    "score": -0.0861
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.0,or_bars=3,stop=or_mid,target_r=3.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 3R, breadth > 0%",
+    "train": {
+     "n": 33,
+     "net": 197.5,
+     "ret_pct": 3.95,
+     "avg_R": -0.006,
+     "win": 0.364
+    },
+    "test": {
+     "n": 18,
+     "net": -136.5,
+     "ret_pct": -2.73,
+     "avg_R": -0.222,
+     "win": 0.278
+    },
+    "test_dd": 0.0409,
+    "score": -0.1052
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_low,target_r=3.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 3R, breadth > 60%",
+    "train": {
+     "n": 20,
+     "net": -34.69,
+     "ret_pct": -0.69,
+     "avg_R": 0.033,
+     "win": 0.4
+    },
+    "test": {
+     "n": 8,
+     "net": -167.95,
+     "ret_pct": -3.36,
+     "avg_R": -0.436,
+     "win": 0.125
+    },
+    "test_dd": 0.0336,
+    "score": -0.1246
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=3.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 3R, breadth > 60%",
+    "train": {
+     "n": 21,
+     "net": 106.65,
+     "ret_pct": 2.13,
+     "avg_R": 0.029,
+     "win": 0.381
+    },
+    "test": {
+     "n": 8,
+     "net": -152.01,
+     "ret_pct": -3.04,
+     "avg_R": -0.438,
+     "win": 0.125
+    },
+    "test_dd": 0.0304,
+    "score": -0.1251
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_low,target_r=3.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 3R, breadth > 60%",
+    "train": {
+     "n": 15,
+     "net": 80.89,
+     "ret_pct": 1.62,
+     "avg_R": 0.201,
+     "win": 0.467
+    },
+    "test": {
+     "n": 7,
+     "net": -165.75,
+     "ret_pct": -3.31,
+     "avg_R": -0.49,
+     "win": 0.143
+    },
+    "test_dd": 0.0331,
+    "score": -0.127
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=3.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 3R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": -63.65,
+     "ret_pct": -1.27,
+     "avg_R": 0.022,
+     "win": 0.4
+    },
+    "test": {
+     "n": 12,
+     "net": -133.03,
+     "ret_pct": -2.66,
+     "avg_R": -0.344,
+     "win": 0.25
+    },
+    "test_dd": 0.0302,
+    "score": -0.129
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_low,target_r=3.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 3R, breadth > 50%",
+    "train": {
+     "n": 24,
+     "net": -158.98,
+     "ret_pct": -3.18,
+     "avg_R": -0.033,
+     "win": 0.375
+    },
+    "test": {
+     "n": 13,
+     "net": -178.23,
+     "ret_pct": -3.56,
+     "avg_R": -0.357,
+     "win": 0.231
+    },
+    "test_dd": 0.0365,
+    "score": -0.1406
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.0,or_bars=3,stop=or_low,target_r=1.5",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 1.5R, breadth > 0%",
+    "train": {
+     "n": 32,
+     "net": -216.98,
+     "ret_pct": -4.34,
+     "avg_R": -0.084,
+     "win": 0.438
+    },
+    "test": {
+     "n": 17,
+     "net": 77.25,
+     "ret_pct": 1.55,
+     "avg_R": 0.052,
+     "win": 0.471
+    },
+    "test_dd": 0.038,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.0,or_bars=3,stop=or_low,target_r=3.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range low, 3R, breadth > 0%",
+    "train": {
+     "n": 32,
+     "net": -258.24,
+     "ret_pct": -5.16,
+     "avg_R": -0.084,
+     "win": 0.406
+    },
+    "test": {
+     "n": 17,
+     "net": -65.45,
+     "ret_pct": -1.31,
+     "avg_R": -0.155,
+     "win": 0.412
+    },
+    "test_dd": 0.038,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.0,or_bars=3,stop=or_mid,target_r=1.5",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 1.5R, breadth > 0%",
+    "train": {
+     "n": 33,
+     "net": 27.15,
+     "ret_pct": 0.54,
+     "avg_R": -0.137,
+     "win": 0.394
+    },
+    "test": {
+     "n": 18,
+     "net": -60.3,
+     "ret_pct": -1.21,
+     "avg_R": -0.097,
+     "win": 0.389
+    },
+    "test_dd": 0.0321,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=09:45,min_breadth=0.0,or_bars=3,stop=or_mid,target_r=2.0",
+    "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 2R, breadth > 0%",
+    "train": {
+     "n": 33,
+     "net": 70.78,
+     "ret_pct": 1.42,
+     "avg_R": -0.131,
+     "win": 0.364
+    },
+    "test": {
+     "n": 18,
+     "net": -74.0,
+     "ret_pct": -1.48,
+     "avg_R": -0.133,
+     "win": 0.333
+    },
+    "test_dd": 0.0244,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.0,or_bars=3,stop=or_low,target_r=1.5",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 1.5R, breadth > 0%",
+    "train": {
+     "n": 37,
+     "net": -455.89,
+     "ret_pct": -9.12,
+     "avg_R": -0.167,
+     "win": 0.405
+    },
+    "test": {
+     "n": 21,
+     "net": -53.64,
+     "ret_pct": -1.07,
+     "avg_R": -0.043,
+     "win": 0.429
+    },
+    "test_dd": 0.0598,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.0,or_bars=3,stop=or_low,target_r=2.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 2R, breadth > 0%",
+    "train": {
+     "n": 36,
+     "net": -224.19,
+     "ret_pct": -4.48,
+     "avg_R": -0.084,
+     "win": 0.417
+    },
+    "test": {
+     "n": 19,
+     "net": -258.44,
+     "ret_pct": -5.17,
+     "avg_R": -0.251,
+     "win": 0.368
+    },
+    "test_dd": 0.0643,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.0,or_bars=3,stop=or_low,target_r=3.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range low, 3R, breadth > 0%",
+    "train": {
+     "n": 36,
+     "net": -405.12,
+     "ret_pct": -8.1,
+     "avg_R": -0.143,
+     "win": 0.389
+    },
+    "test": {
+     "n": 19,
+     "net": -258.44,
+     "ret_pct": -5.17,
+     "avg_R": -0.251,
+     "win": 0.368
+    },
+    "test_dd": 0.0643,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.0,or_bars=3,stop=or_mid,target_r=1.5",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 1.5R, breadth > 0%",
+    "train": {
+     "n": 45,
+     "net": -334.3,
+     "ret_pct": -6.69,
+     "avg_R": -0.27,
+     "win": 0.333
+    },
+    "test": {
+     "n": 27,
+     "net": -295.36,
+     "ret_pct": -5.91,
+     "avg_R": -0.26,
+     "win": 0.333
+    },
+    "test_dd": 0.0622,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=1.5",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 1.5R, breadth > 50%",
+    "train": {
+     "n": 29,
+     "net": -159.67,
+     "ret_pct": -3.19,
+     "avg_R": -0.171,
+     "win": 0.379
+    },
+    "test": {
+     "n": 16,
+     "net": 47.33,
+     "ret_pct": 0.95,
+     "avg_R": -0.013,
+     "win": 0.438
+    },
+    "test_dd": 0.0213,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=1.5",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 1.5R, breadth > 60%",
+    "train": {
+     "n": 24,
+     "net": 19.42,
+     "ret_pct": 0.39,
+     "avg_R": -0.089,
+     "win": 0.417
+    },
+    "test": {
+     "n": 8,
+     "net": -4.5,
+     "ret_pct": -0.09,
+     "avg_R": -0.129,
+     "win": 0.375
+    },
+    "test_dd": 0.019,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.0,or_bars=3,stop=or_mid,target_r=2.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 2R, breadth > 0%",
+    "train": {
+     "n": 42,
+     "net": -392.62,
+     "ret_pct": -7.85,
+     "avg_R": -0.295,
+     "win": 0.286
+    },
+    "test": {
+     "n": 26,
+     "net": -261.42,
+     "ret_pct": -5.23,
+     "avg_R": -0.23,
+     "win": 0.308
+    },
+    "test_dd": 0.0655,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=2.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 2R, breadth > 50%",
+    "train": {
+     "n": 27,
+     "net": -93.86,
+     "ret_pct": -1.88,
+     "avg_R": -0.129,
+     "win": 0.333
+    },
+    "test": {
+     "n": 15,
+     "net": 35.55,
+     "ret_pct": 0.71,
+     "avg_R": -0.012,
+     "win": 0.4
+    },
+    "test_dd": 0.0215,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=2.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 2R, breadth > 60%",
+    "train": {
+     "n": 23,
+     "net": -11.38,
+     "ret_pct": -0.23,
+     "avg_R": -0.112,
+     "win": 0.348
+    },
+    "test": {
+     "n": 8,
+     "net": -69.36,
+     "ret_pct": -1.39,
+     "avg_R": -0.317,
+     "win": 0.25
+    },
+    "test_dd": 0.0222,
+    "score": -9.0
+   },
+   {
+    "id": "orb:entry_by=10:15,min_breadth=0.0,or_bars=3,stop=or_mid,target_r=3.0",
+    "name": "ORB 15-min range, entry by 10:15, stop at range midpoint, 3R, breadth > 0%",
+    "train": {
+     "n": 39,
+     "net": -17.71,
+     "ret_pct": -0.35,
+     "avg_R": -0.147,
+     "win": 0.308
+    },
+    "test": {
+     "n": 25,
+     "net": -283.46,
+     "ret_pct": -5.67,
+     "avg_R": -0.256,
+     "win": 0.28
+    },
+    "test_dd": 0.0744,
+    "score": -9.0
+   },
+   {
+    "id": "vwap:entry_by=13:00,lookback=3,min_breadth=0.5,start=10:15,target_r=1.5",
+    "name": "VWAP reclaim 10:15 to 13:00, 1.5R, breadth > 50%",
+    "train": {
+     "n": 48,
+     "net": -109.74,
+     "ret_pct": -2.19,
+     "avg_R": -0.199,
+     "win": 0.417
+    },
+    "test": {
+     "n": 21,
+     "net": -180.03,
+     "ret_pct": -3.6,
+     "avg_R": -0.337,
+     "win": 0.381
+    },
+    "test_dd": 0.0498,
+    "score": -9.0
+   },
+   {
+    "id": "vwap:entry_by=13:00,lookback=3,min_breadth=0.6,start=10:15,target_r=1.5",
+    "name": "VWAP reclaim 10:15 to 13:00, 1.5R, breadth > 60%",
+    "train": {
+     "n": 36,
+     "net": -96.44,
+     "ret_pct": -1.93,
+     "avg_R": -0.363,
+     "win": 0.333
+    },
+    "test": {
+     "n": 13,
+     "net": -185.08,
+     "ret_pct": -3.7,
+     "avg_R": -0.463,
+     "win": 0.308
+    },
+    "test_dd": 0.0378,
+    "score": -9.0
+   },
+   {
+    "id": "vwap:entry_by=13:00,lookback=3,min_breadth=0.6,start=10:15,target_r=2.0",
+    "name": "VWAP reclaim 10:15 to 13:00, 2R, breadth > 60%",
+    "train": {
+     "n": 35,
+     "net": -74.26,
+     "ret_pct": -1.49,
+     "avg_R": -0.229,
+     "win": 0.343
+    },
+    "test": {
+     "n": 13,
+     "net": -167.3,
+     "ret_pct": -3.35,
+     "avg_R": -0.352,
+     "win": 0.308
+    },
+    "test_dd": 0.0349,
+    "score": -9.0
+   },
+   {
+    "id": "gap:entry_by=10:15,min_breadth=0.5,min_gap=1.0,target_r=2.0",
+    "name": "Gap-and-go: gap above 1%, entry by 10:15, 2R, breadth > 50%",
+    "train": {
+     "n": 20,
+     "net": -382.79,
+     "ret_pct": -7.66,
+     "avg_R": -0.359,
+     "win": 0.25
+    },
+    "test": {
+     "n": 11,
+     "net": 79.97,
+     "ret_pct": 1.6,
+     "avg_R": -0.038,
+     "win": 0.273
+    },
+    "test_dd": 0.0276,
+    "score": -9.0
+   },
+   {
+    "id": "gap:entry_by=10:15,min_breadth=0.0,min_gap=2.0,target_r=2.0",
+    "name": "Gap-and-go: gap above 2%, entry by 10:15, 2R, breadth > 0%",
+    "train": {
+     "n": 20,
+     "net": -127.48,
+     "ret_pct": -2.55,
+     "avg_R": -0.153,
+     "win": 0.45
+    },
+    "test": {
+     "n": 11,
+     "net": -176.89,
+     "ret_pct": -3.54,
+     "avg_R": -0.294,
+     "win": 0.182
+    },
+    "test_dd": 0.0416,
+    "score": -9.0
+   },
+   {
+    "id": "gap:entry_by=10:15,min_breadth=0.5,min_gap=2.0,target_r=2.0",
+    "name": "Gap-and-go: gap above 2%, entry by 10:15, 2R, breadth > 50%",
+    "train": {
+     "n": 12,
+     "net": 14.24,
+     "ret_pct": 0.28,
+     "avg_R": -0.117,
+     "win": 0.5
+    },
+    "test": {
+     "n": 7,
+     "net": 119.48,
+     "ret_pct": 2.39,
+     "avg_R": 0.126,
+     "win": 0.429
+    },
+    "test_dd": 0.0127,
+    "score": -9.0
+   }
+  ]
+ },
+ "challengers": [
+  {
+   "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=1.5",
+   "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 1.5R, breadth > 60%",
+   "added": "2026-11-30",
+   "forward": {
+    "n": 2,
+    "net": -38.69,
+    "ret_pct": -0.77,
+    "avg_R": -0.821,
+    "win": 0.0,
+    "days": 5,
+    "max_dd": 0.0077,
+    "end": 4961.31
+   },
+   "champion_same_days": {
+    "n": 3,
+    "net": 38.71,
+    "ret_pct": 0.77,
+    "avg_R": 0.163,
+    "win": 0.333,
+    "days": 5,
+    "max_dd": 0.0056,
+    "end": 5038.71
+   }
+  },
+  {
+   "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=2.0",
+   "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 2R, breadth > 60%",
+   "added": "2026-11-30",
+   "forward": {
+    "n": 2,
+    "net": -38.69,
+    "ret_pct": -0.77,
+    "avg_R": -0.821,
+    "win": 0.0,
+    "days": 5,
+    "max_dd": 0.0077,
+    "end": 4961.31
+   },
+   "champion_same_days": {
+    "n": 3,
+    "net": 38.71,
+    "ret_pct": 0.77,
+    "avg_R": 0.163,
+    "win": 0.333,
+    "days": 5,
+    "max_dd": 0.0056,
+    "end": 5038.71
+   }
+  },
+  {
+   "id": "gap:entry_by=10:15,min_breadth=0.0,min_gap=1.0,target_r=2.0",
+   "name": "Gap-and-go: gap above 1%, entry by 10:15, 2R, breadth > 0%",
+   "added": "2026-11-30",
+   "forward": {
+    "n": 5,
+    "net": 174.29,
+    "ret_pct": 3.49,
+    "avg_R": 0.078,
+    "win": 0.4,
+    "days": 5,
+    "max_dd": 0.0152,
+    "end": 5174.29
+   },
+   "champion_same_days": {
+    "n": 3,
+    "net": 38.71,
+    "ret_pct": 0.77,
+    "avg_R": 0.163,
+    "win": 0.333,
+    "days": 5,
+    "max_dd": 0.0056,
+    "end": 5038.71
+   }
+  },
+  {
+   "id": "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_low,target_r=1.5",
+   "name": "ORB 15-min range, entry by 09:45, stop at range low, 1.5R, breadth > 60%",
+   "added": "2026-12-02",
+   "forward": {
+    "n": 1,
+    "net": -10.59,
+    "ret_pct": -0.21,
+    "avg_R": -0.202,
+    "win": 0.0,
+    "days": 3,
+    "max_dd": 0.0021,
+    "end": 4989.41
+   },
+   "champion_same_days": {
+    "n": 1,
+    "net": -10.59,
+    "ret_pct": -0.21,
+    "avg_R": -0.202,
+    "win": 0.0,
+    "days": 3,
+    "max_dd": 0.0021,
+    "end": 4989.41
+   }
+  },
+  {
+   "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=1.5",
+   "name": "ORB 15-min range, entry by 09:45, stop at range low, 1.5R, breadth > 50%",
+   "added": "2026-12-03",
+   "forward": {
+    "n": 1,
+    "net": -10.59,
+    "ret_pct": -0.21,
+    "avg_R": -0.202,
+    "win": 0.0,
+    "days": 2,
+    "max_dd": 0.0021,
+    "end": 4989.41
+   },
+   "champion_same_days": {
+    "n": 1,
+    "net": -10.59,
+    "ret_pct": -0.21,
+    "avg_R": -0.202,
+    "win": 0.0,
+    "days": 2,
+    "max_dd": 0.0021,
+    "end": 4989.41
+   }
+  },
+  {
+   "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=3.0",
+   "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 3R, breadth > 50%",
+   "added": "2026-12-03",
+   "forward": {
+    "n": 1,
+    "net": -21.18,
+    "ret_pct": -0.42,
+    "avg_R": -0.294,
+    "win": 0.0,
+    "days": 2,
+    "max_dd": 0.0042,
+    "end": 4978.82
+   },
+   "champion_same_days": {
+    "n": 1,
+    "net": -10.59,
+    "ret_pct": -0.21,
+    "avg_R": -0.202,
+    "win": 0.0,
+    "days": 2,
+    "max_dd": 0.0021,
+    "end": 4989.41
+   }
+  },
+  {
+   "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=1.5",
+   "name": "ORB 15-min range, entry by 09:45, stop at range midpoint, 1.5R, breadth > 50%",
+   "added": "2026-12-04",
+   "forward": {
+    "n": 1,
+    "net": -21.18,
+    "ret_pct": -0.42,
+    "avg_R": -0.294,
+    "win": 0.0,
+    "days": 1,
+    "max_dd": 0.0042,
+    "end": 4978.82
+   },
+   "champion_same_days": {
+    "n": 1,
+    "net": -10.59,
+    "ret_pct": -0.21,
+    "avg_R": -0.202,
+    "win": 0.0,
+    "days": 1,
+    "max_dd": 0.0021,
+    "end": 4989.41
+   }
+  }
+ ],
+ "proposal": null,
+ "next_session": "2026-12-07"
+}

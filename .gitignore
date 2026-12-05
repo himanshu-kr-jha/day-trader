@@ -1,0 +1,12 @@
+# The state-nse branch: only what the NSE paper bot reads and writes. Logs stay in the Actions run logs.
+/*
+!/.gitignore
+!/auto/
+!/config.json
+!/universe.txt
+!/focus.txt
+/auto/logs/
+/auto/side/
+/auto/review-prompt.md
+/auto/dashboard-url.txt
+*.tmp

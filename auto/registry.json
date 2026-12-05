@@ -1,0 +1,42 @@
+{
+ "champion": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+ "since": "2026-11-28",
+ "challengers": {
+  "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=1.5": {
+   "added": "2026-11-30",
+   "why": "lab rank on 2026-11-27"
+  },
+  "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=2.0": {
+   "added": "2026-11-30",
+   "why": "lab rank on 2026-11-27"
+  },
+  "gap:entry_by=10:15,min_breadth=0.0,min_gap=1.0,target_r=2.0": {
+   "added": "2026-11-30",
+   "why": "lab rank on 2026-11-27"
+  },
+  "orb:entry_by=09:45,min_breadth=0.6,or_bars=3,stop=or_low,target_r=1.5": {
+   "added": "2026-12-02",
+   "why": "lab rank on 2026-12-01"
+  },
+  "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=1.5": {
+   "added": "2026-12-03",
+   "why": "lab rank on 2026-12-02"
+  },
+  "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=3.0": {
+   "added": "2026-12-03",
+   "why": "lab rank on 2026-12-02"
+  },
+  "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=1.5": {
+   "added": "2026-12-04",
+   "why": "lab rank on 2026-12-03"
+  }
+ },
+ "history": [
+  {
+   "date": "2026-11-28",
+   "event": "champion",
+   "id": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+   "why": "chosen by the 28 Nov 2026 study"
+  }
+ ]
+}
