@@ -1,0 +1,5 @@
+# The state-global branch. The price bars live in the Actions cache; logs stay in the run logs.
+/bars/
+/logs/
+*.tmp
+/.lock

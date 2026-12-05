@@ -1,0 +1,29 @@
+{
+  "paper": true,
+  "currency": "USD",
+  "start_capital": 50000.0,
+  "risk_pct": 1.0,
+  "max_leverage": 3.0,
+  "lab_days": 540,
+  "promote": {
+    "min_trades": 10,
+    "min_days": 30,
+    "beat_by_pct": 1.0,
+    "max_dd": 0.1
+  },
+  "costs": {
+    "GOLD": {
+      "spread_abs": 0.3,
+      "financing_pct_per_night": 0.02,
+      "lot_step": 0.01,
+      "note": "per troy ounce; XM's gold spread is reported near 0.12, 0.30 is a cautious estimate"
+    },
+    "BTC": {
+      "spread_pct": 0.05,
+      "financing_pct_per_night": 0.06,
+      "lot_step": 0.0001,
+      "note": "crypto CFD financing is often near 20% a year; check your broker's swap"
+    }
+  },
+  "account_total": 100000.0
+}
