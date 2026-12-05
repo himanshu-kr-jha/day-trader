@@ -17,16 +17,16 @@ jobs:
       MAIL_TO: ${{ secrets.MAIL_TO }}
       MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/bot-setup
       - run: ci/state.sh pull state-global trader/global
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: trader/global/bars
           key: global-bars-${{ github.run_id }}
           restore-keys: global-bars-
       - run: python3 trader-global/gbot.py daily --mail
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: always()
         with:
           path: trader/global/bars

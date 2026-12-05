@@ -19,7 +19,7 @@ jobs:
       MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/bot-setup
         with:
           claude: "true"
