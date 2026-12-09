@@ -41,6 +41,10 @@
   "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=2.0": {
    "added": "2026-12-08",
    "why": "lab rank on 2026-12-07"
+  },
+  "orb:entry_by=10:15,min_breadth=0.5,or_bars=3,stop=or_mid,target_r=3.0": {
+   "added": "2026-12-09",
+   "why": "lab rank on 2026-12-08"
   }
  },
  "history": [
