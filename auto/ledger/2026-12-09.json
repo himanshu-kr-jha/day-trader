@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-09",
+ "strategy": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+ "started": "2026-12-09T20:59:25.928885+05:30",
+ "trades": [],
+ "events": [],
+ "paper": true,
+ "restarts": [
+  "2026-12-09T20:59:25.928885+05:30"
+ ]
+}
