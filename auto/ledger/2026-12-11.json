@@ -2,8 +2,23 @@
  "date": "2026-12-11",
  "strategy": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
  "started": "2026-12-11T04:55:22.897434+05:30",
- "trades": [],
- "events": [],
+ "trades": [
+  {
+   "sym": "APLAPOLLO",
+   "k": 3,
+   "time": "9:35",
+   "entry": 1608.5,
+   "stop": 1595.8,
+   "target": 1633.9,
+   "qty": 3
+  }
+ ],
+ "events": [
+  {
+   "at": "2026-12-11T09:35:46.978899+05:30",
+   "event": "BUY 3 APLAPOLLO at ₹1608.50 (bar 9:35), stop ₹1595.80, target ₹1633.90, breadth 76%"
+  }
+ ],
  "paper": true,
  "restarts": [
   "2026-12-11T04:55:22.897434+05:30"
