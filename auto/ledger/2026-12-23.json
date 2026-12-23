@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-23",
+ "strategy": "orb:entry_by=09:45,min_breadth=0.5,or_bars=3,stop=or_low,target_r=2.0",
+ "started": "2026-12-23T14:34:55.865319+05:30",
+ "trades": [],
+ "events": [],
+ "paper": true,
+ "restarts": [
+  "2026-12-23T14:34:55.865319+05:30"
+ ],
+ "barrier": 62,
+ "barrier_time": "14:30",
+ "missed": 8
+}
