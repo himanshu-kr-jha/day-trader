@@ -61,6 +61,14 @@
   "gap:entry_by=10:15,min_breadth=0.5,min_gap=1.0,target_r=2.0": {
    "added": "2026-12-24",
    "why": "lab rank on 2026-12-23"
+  },
+  "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=2.0": {
+   "added": "2026-12-28",
+   "why": "lab rank on 2026-12-24"
+  },
+  "orb:entry_by=10:15,min_breadth=0.6,or_bars=3,stop=or_mid,target_r=3.0": {
+   "added": "2026-12-28",
+   "why": "lab rank on 2026-12-24"
   }
  },
  "history": [
